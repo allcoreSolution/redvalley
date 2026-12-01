@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>RedValley Fashion | Trendy Ethnic & Western Wear | Also on Amazon & Flipkart</title>
+    <meta name="description"
+        content="Shop latest trending fashion at RedValley Fashion. Premium Kurtis, Dresses, Co-ords, Men's wear at factory prices. Also listed & fulfilled via Amazon & Flipkart!">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="redvalley_logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS with cache buster -->
+    <link rel="stylesheet" href="style.css?v=17.0">
+
+    <!-- Absolute Zero-Overflow Guard -->
+    <style>
+        html {
+            overflow-x: clip !important;
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            touch-action: pan-y !important;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            overflow-x: clip !important;
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            touch-action: pan-y !important;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box !important;
+        }
+
+        .page-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: clip !important;
+            overflow-x: hidden !important;
+            position: relative !important;
+            touch-action: pan-y !important;
+        }
+
+        /* Clip all major section containers so children never expand the document */
+        .top-announcement,
+        .main-header,
+        .hero-section,
+        .categories-section,
+        .marketplace-showcase-strip,
+        .flash-deal-strip,
+        .products-section,
+        .features-section,
+        .reviews-section,
+        .newsletter-section,
+        .main-footer,
+        .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .top-announcement,
+        .hero-section,
+        .categories-section,
+        .marketplace-showcase-strip,
+        .flash-deal-strip,
+        .products-section,
+        .features-section,
+        .reviews-section,
+        .newsletter-section,
+        .main-footer {
+            overflow-x: hidden !important;
+        }
+
+        /* Elevate header above backdrop overlay when mobile menu is active */
+        .main-header.menu-open,
+        .main-header:has(.nav-menu.active) {
+            z-index: 1050 !important;
+        }
+
+        /* Desktop Mega Menu Dropdown Enforcer */
+        @media (min-width: 1080px) {
+            .nav-submenu {
+                position: absolute !important;
+                top: 100% !important;
+                left: 0 !important;
+                background: #ffffff !important;
+                border-radius: 16px !important;
+                box-shadow: 0 20px 50px rgba(18, 20, 29, 0.18) !important;
+                border: 1px solid var(--border-color) !important;
+                padding: 24px !important;
+                z-index: 1000 !important;
+                box-sizing: border-box !important;
+            }
+
+            .nav-submenu.mega-menu {
+                width: 700px !important;
+                min-width: 700px !important;
+                max-width: 700px !important;
+                background: #ffffff !important;
+            }
+
+            .submenu-grid {
+                display: grid !important;
+                grid-template-columns: 190px 190px 1fr !important;
+                gap: 22px !important;
+                width: 100% !important;
+            }
+
+            .nav-submenu.single-col-submenu {
+                width: 320px !important;
+                min-width: 320px !important;
+                max-width: 320px !important;
+                background: #ffffff !important;
+            }
+
+            .market-dropdown {
+                left: auto !important;
+                right: 0 !important;
+            }
+        }
+
+        @media (max-width: 1079px) {
+
+            .main-header.menu-open .brand-logo,
+            .main-header.menu-open .mobile-toggle,
+            .main-header.menu-open .header-search-wrapper,
+            .main-header.menu-open .header-actions {
+                opacity: 0.35;
+                pointer-events: none;
+            }
+
+            .nav-menu.active {
+                display: block !important;
+                transform: translateX(0) !important;
+                z-index: 1100 !important;
+                background: #ffffff !important;
+            }
+        }
+
+        /* Carousels with horizontal swipe */
+        .category-grid,
+        .filter-pills {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y !important;
+        }
+
+        .catalog-controls,
+        .catalog-header-bar {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Completely eliminate off-canvas & modal elements from the layout flow when inactive */
+        .cart-drawer:not(.active),
+        .wishlist-drawer:not(.active),
+        .modal-overlay:not(.active),
+        .drawer-overlay:not(.active),
+        .account-dropdown-menu:not(.active) {
+            display: none !important;
+        }
+
+        @media (max-width: 1079px) {
+            .nav-menu:not(.active) {
+                display: none !important;
+            }
+
+            .marketplace-mini-links {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 991px) {
+            body {
+                padding-bottom: 68px !important;
+            }
+
+            .announcement-text {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .marketplace-badges-grid,
+            .reviews-grid,
+            .features-grid,
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                width: 100% !important;
+            }
+
+            .mobile-bottom-nav {
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            .floating-whatsapp {
+                right: 14px !important;
+                bottom: 74px !important;
+                max-width: 52px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Content Container with Strict Zero Horizontal Overflow -->
+    <div class="page-wrapper">
+
+        <!-- TOP ANNOUNCEMENT TICKER -->
+        <aside class="top-announcement" aria-label="Offers & Marketplace updates">
+            <div class="container announcement-content">
+                <div class="announcement-left">
+                    <span class="announcement-badge">
+                        <span class="pulsing-dot"></span> FESTIVE MEGA SALE
+                    </span>
+                    <span class="announcement-text">
+                        ✨ Flat 40% OFF Festive Drops &bull; <strong>Also on Amazon Prime & Flipkart Assured</strong>
+                        with 1-Day Delivery!
+                    </span>
+                </div>
+                <div class="announcement-right">
+                    <span class="coupon-pill" onclick="copyCoupon('REDVALLEY20')" title="Click to copy coupon">
+                        Use Code: <strong>REDVALLEY20</strong> <i class="fa-regular fa-copy"></i>
+                    </span>
+                    <div class="marketplace-mini-links">
+                        <a href="#marketplace-section" class="mini-btn amz-mini"><i class="fa-brands fa-amazon"></i>
+                            Amazon Store</a>
+                        <a href="#marketplace-section" class="mini-btn fpk-mini"><i class="fa-solid fa-bolt"></i>
+                            Flipkart Store</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN NAVIGATION BAR -->
+        <header class="main-header" id="navbar">
+            <div class="container header-container">
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Brand Logo -->
+                <a href="#" class="brand-logo">
+                    <div class="logo-mark">
+                        <img src="redvalley_logo.png" alt="RedValley Fashion" class="header-logo-img">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">REDVALLEY</span>
+                        <span class="logo-tagline">FASHION &bull; INDIA</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Links with Rich Dropdown Submenus -->
+                <nav class="nav-menu" id="navMenu">
+                    <div class="mobile-nav-header">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="redvalley_logo.png" alt="RedValley"
+                                style="width:36px; height:36px; border-radius:8px; object-fit:contain;">
+                            <span class="mobile-logo-title">RedValley Fashion</span>
+                        </div>
+                        <button class="mobile-close" id="mobileCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <ul class="nav-links">
+                        <!-- 1. All Styles -->
+                        <li class="nav-item">
+                            <a href="#products-section" class="nav-link active" onclick="filterByCategory('all')">
+                                All Styles
+                            </a>
+                        </li>
+
+                        <!-- 2. Women Ethnic with Dropdown Submenu -->
+                        <li class="nav-item has-dropdown">
+                            <a href="#products-section" class="nav-link" onclick="filterByCategory('ethnic')">
+                                Women Ethnic <i class="fa-solid fa-chevron-down nav-arrow"></i>
+                            </a>
+                            <div class="nav-submenu mega-menu">
+                                <div class="submenu-grid">
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Kurtis & Suit Sets</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-sparkles text-rose"></i> Anarkali Kurta
+                                                    Sets</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-feather text-rose"></i> Lucknowi
+                                                    Chikankari</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-shirt text-rose"></i> Straight Cotton
+                                                    Kurtis</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-layer-group text-rose"></i> Kurti with
+                                                    Palazzos</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Festive & Occasions</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('saree')"><i
+                                                        class="fa-solid fa-gem text-gold"></i> Banarasi Silk Sarees</a>
+                                            </li>
+                                            <li><a href="#products-section" onclick="filterByCategory('saree')"><i
+                                                        class="fa-solid fa-wand-magic-sparkles text-gold"></i> Georgette
+                                                    Party Sarees</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-crown text-gold"></i> Festive Wedding
+                                                    Sets</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('ethnic')"><i
+                                                        class="fa-solid fa-certificate text-green"></i> Pure Mulmul
+                                                    Daily Wear</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col submenu-card-col">
+                                        <div class="submenu-promo-card">
+                                            <span class="promo-pill">Amazon & Flipkart Bestseller</span>
+                                            <h5>Maroon Anarkali Set</h5>
+                                            <p>Pure cotton with zari gotta patti & matching dupatta.</p>
+                                            <div class="promo-price">₹899 <span class="orig">₹2,499</span></div>
+                                            <button class="btn btn-primary btn-sm" onclick="openProductModal(1)">View
+                                                Style</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 3. Western Wear with Dropdown Submenu -->
+                        <li class="nav-item has-dropdown">
+                            <a href="#products-section" class="nav-link" onclick="filterByCategory('western')">
+                                Western Wear <i class="fa-solid fa-chevron-down nav-arrow"></i>
+                            </a>
+                            <div class="nav-submenu mega-menu">
+                                <div class="submenu-grid">
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Dresses & Outfits</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-person-dress text-rose"></i> Tiered Floral
+                                                    Maxi Dresses</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-sun text-rose"></i> Pastel Smocked Midi
+                                                    Dresses</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-moon text-rose"></i> Evening Party Fits</a>
+                                            </li>
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-umbrella-beach text-rose"></i> Vacation
+                                                    Brunch Wear</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Co-ords & Casuals</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('coord')"><i
+                                                        class="fa-solid fa-vest-patches text-gold"></i> Satin 2-Piece
+                                                    Co-ord Sets</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('coord')"><i
+                                                        class="fa-solid fa-plane-departure text-gold"></i> Airport
+                                                    Travel Looks</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-shirt text-gold"></i> Chic Blouses & Tops</a>
+                                            </li>
+                                            <li><a href="#products-section" onclick="filterByCategory('western')"><i
+                                                        class="fa-solid fa-fire text-rose"></i> Myntra Style
+                                                    Trending</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col submenu-card-col">
+                                        <div class="submenu-promo-card western-promo">
+                                            <span class="promo-pill highlight">Top Trending Look</span>
+                                            <h5>Rose Dust Satin Co-ord</h5>
+                                            <p>Notch-collar blazer shirt with trousers. Luxury glossy satin.</p>
+                                            <div class="promo-price">₹999 <span class="orig">₹2,999</span></div>
+                                            <button class="btn btn-primary btn-sm" onclick="openProductModal(3)">Shop
+                                                Co-ord</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 4. Men's Edit with Dropdown Submenu -->
+                        <li class="nav-item has-dropdown">
+                            <a href="#products-section" class="nav-link" onclick="filterByCategory('men')">
+                                Men's Edit <i class="fa-solid fa-chevron-down nav-arrow"></i>
+                            </a>
+                            <div class="nav-submenu mega-menu">
+                                <div class="submenu-grid">
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Casual & Formals</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-shirt text-blue"></i> Pure Linen Mandarin
+                                                    Shirts</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-tie text-blue"></i> Slim-Fit Cotton
+                                                    Formals</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-tshirt text-blue"></i> Oversized Graphic
+                                                    Tees</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-vest text-blue"></i> Classic Denim
+                                                    Truckers</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col">
+                                        <h4 class="submenu-title">Festive Ethnic</h4>
+                                        <ul class="submenu-list">
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-vest-patches text-gold"></i> Banarasi Nehru
+                                                    Jackets</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-user-tie text-gold"></i> Royal Kurta Pajama
+                                                    Sets</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-star text-gold"></i> Flipkart Bestseller
+                                                    Formals</a></li>
+                                            <li><a href="#products-section" onclick="filterByCategory('men')"><i
+                                                        class="fa-solid fa-tags text-green"></i> Men's Festive Edit</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="submenu-col submenu-card-col">
+                                        <div class="submenu-promo-card men-promo">
+                                            <span class="promo-pill">Flipkart Bestseller</span>
+                                            <h5>Linen Mandarin Shirt</h5>
+                                            <p>100% Breathable organic cotton-linen with enzyme wash.</p>
+                                            <div class="promo-price">₹649 <span class="orig">₹1,499</span></div>
+                                            <button class="btn btn-primary btn-sm" onclick="openProductModal(4)">View
+                                                Shirt</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- 5. Mega Sale 🔥 with Dropdown Submenu -->
+                        <li class="nav-item has-dropdown">
+                            <a href="#products-section" class="nav-link highlight" onclick="filterByCategory('flash')">
+                                Mega Sale 🔥 <i class="fa-solid fa-chevron-down nav-arrow"></i>
+                            </a>
+                            <div class="nav-submenu single-col-submenu">
+                                <ul class="submenu-list">
+                                    <li>
+                                        <a href="#products-section" onclick="filterByCategory('flash')">
+                                            <div class="sub-link-icon text-rose"><i class="fa-solid fa-fire"></i></div>
+                                            <div>
+                                                <strong>Budget Deal Zone</strong>
+                                                <span>Trending styles under ₹699</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#products-section" onclick="filterByCategory('bestseller')">
+                                            <div class="sub-link-icon text-gold"><i class="fa-solid fa-crown"></i></div>
+                                            <div>
+                                                <strong>Bestseller Hall of Fame</strong>
+                                                <span>Highest rated 4.8★ styles</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" onclick="copyCoupon('REDVALLEY20')">
+                                            <div class="sub-link-icon text-green"><i class="fa-solid fa-tags"></i></div>
+                                            <div>
+                                                <strong>Flat 20% Extra Coupon</strong>
+                                                <span>Code: REDVALLEY20 (Click to copy)</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <!-- 6. Amazon & Flipkart Hub with Dropdown Submenu -->
+                        <li class="nav-item has-dropdown">
+                            <a href="#marketplace-section" class="nav-link marketplace-pill">
+                                <i class="fa-solid fa-store"></i> Amazon & Flipkart <i
+                                    class="fa-solid fa-chevron-down nav-arrow"></i>
+                            </a>
+                            <div class="nav-submenu single-col-submenu market-dropdown">
+                                <ul class="submenu-list">
+                                    <li>
+                                        <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer">
+                                            <div class="sub-link-icon amz-color"><i class="fa-brands fa-amazon"></i>
+                                            </div>
+                                            <div>
+                                                <strong>RedValley on Amazon Store</strong>
+                                                <span>Prime 1-Day Delivery & Amazon Choice</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.flipkart.com" target="_blank" rel="noopener noreferrer">
+                                            <div class="sub-link-icon fpk-color"><i class="fa-solid fa-bolt"></i></div>
+                                            <div>
+                                                <strong>RedValley on Flipkart Store</strong>
+                                                <span>Flipkart Assured & SuperCoin perks</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#marketplace-section">
+                                            <div class="sub-link-icon text-green"><i
+                                                    class="fa-solid fa-shield-halved"></i></div>
+                                            <div>
+                                                <strong>Omnichannel Authenticity</strong>
+                                                <span>Verified genuine fabrics & warranty</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Search Bar (Myntra/Meesho style with quick tags) -->
+                <div class="header-search-wrapper">
+                    <div class="search-input-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search Kurtis, Sarees, Dresses, Shirts..."
+                            autocomplete="off">
+                        <button class="search-clear-btn" id="searchClearBtn" style="display: none;"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <!-- Search Autocomplete Suggestions dropdown -->
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+
+                <!-- Header Action Icons -->
+                <div class="header-actions">
+                    <!-- Marketplace Quick Badge -->
+                    <a href="#marketplace-section" class="badge-store-link" title="We are on Amazon & Flipkart">
+                        <div class="dual-partner-capsule">
+                            <span class="partner-amz"><i class="fa-brands fa-amazon"></i></span>
+                            <span class="partner-divider">|</span>
+                            <span class="partner-fpk">Flipkart</span>
+                        </div>
+                    </a>
+
+                    <!-- Wishlist Button -->
+                    <button class="action-btn" id="wishlistTrigger" aria-label="View Wishlist" title="My Wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge-count" id="wishlistCount">0</span>
+                        <span class="action-label">Wishlist</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button class="action-btn cart-action-btn" id="cartTrigger" aria-label="View Shopping Cart"
+                        title="My Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="badge-count" id="cartCount">0</span>
+                        <span class="action-label">Bag</span>
+                    </button>
+
+                    <!-- User Account / Login Dropdown -->
+                    <div class="user-account-dropdown-wrap" id="accountWrap">
+                        <button class="action-btn account-trigger-btn" id="accountTrigger" aria-label="Account / Login"
+                            title="Account">
+                            <div class="user-avatar-wrap">
+                                <i class="fa-regular fa-user" id="userIcon"></i>
+                                <span class="user-status-dot" id="userStatusDot" style="display: none;"></span>
+                            </div>
+                            <span class="action-label" id="accountLabel">Login</span>
+                        </button>
+                        <!-- Account Dropdown Menu (Myntra style) -->
+                        <div class="account-dropdown-menu" id="accountDropdown">
+                            <div class="dropdown-user-header" id="dropdownUserHeader">
+                                <div class="user-welcome-text">
+                                    <h4 id="userGreeting">Welcome to RedValley</h4>
+                                    <p id="userSubtext">Login to track orders & manage wishlist</p>
+                                </div>
+                                <button class="btn btn-primary btn-sm btn-block" id="dropdownAuthBtn"
+                                    onclick="openAuthModal('login')">
+                                    LOGIN / SIGN UP
+                                </button>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <ul class="dropdown-links">
+                                <li>
+                                    <a href="javascript:void(0)" onclick="openOrdersModal()">
+                                        <i class="fa-solid fa-box-open text-rose"></i>
+                                        <span>My Orders</span>
+                                        <span class="orders-counter-badge" id="ordersNavBadge">0</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0)" onclick="toggleWishlistDrawer(true)">
+                                        <i class="fa-regular fa-heart text-gold"></i>
+                                        <span>My Wishlist</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0)" onclick="copyCoupon('REDVALLEY20')">
+                                        <i class="fa-solid fa-ticket text-green"></i>
+                                        <span>My Coupons (REDVALLEY20)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0)" onclick="openHelpModal('track')">
+                                        <i class="fa-solid fa-truck-fast text-blue"></i>
+                                        <span>Live Shipment Tracker</span>
+                                    </a>
+                                </li>
+                                <li class="admin-link-li"
+                                    style="border-top:1px dashed #e2e8f0; margin-top:4px; padding-top:4px;">
+                                    <a href="admin/" target="_blank" style="color:var(--primary); font-weight:800;">
+                                        <i class="fa-solid fa-gauge-high"></i>
+                                        <span>Admin Panel & Radar</span>
+                                        <span
+                                            style="margin-left:auto; background:#10b981; color:#fff; font-size:0.6rem; padding:2px 6px; border-radius:4px;">NEW</span>
+                                    </a>
+                                </li>
+                                <li id="logoutMenuItem" style="display: none;">
+                                    <a href="javascript:void(0)" onclick="handleLogout()" class="logout-link">
+                                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SLIDER SECTION -->
+        <section class="hero-section">
+            <div class="hero-slider" id="heroSlider">
+                <!-- Slide 1 -->
+                <div class="hero-slide active">
+                    <div class="hero-bg"
+                        style="background-image: linear-gradient(to right, rgba(16, 5, 8, 0.88) 0%, rgba(20, 10, 14, 0.45) 50%, rgba(20, 10, 14, 0.2) 100%), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80');">
+                    </div>
+                    <div class="container hero-content">
+                        <div class="hero-tagline-badge">
+                            <i class="fa-solid fa-certificate"></i> Certified 100% Genuine Designer Fashion
+                        </div>
+                        <h1 class="hero-title">RedValley <span class="gradient-text">Signature</span> Festive &
+                            Streetwear</h1>
+                        <p class="hero-desc">
+                            Upgrade your everyday wardrobe with our trending Kurtis, stylish Western Co-ords & Men's
+                            Formals.
+                            <strong>Also order with lightning-fast delivery via Amazon Prime & Flipkart
+                                Assured!</strong>
+                        </p>
+                        <div class="hero-cta-group">
+                            <a href="#products-section" class="btn btn-primary btn-glow">
+                                <i class="fa-solid fa-bag-shopping"></i> Explore RedValley Collection
+                            </a>
+                            <a href="#marketplace-section" class="btn btn-marketplace">
+                                <div class="btn-market-icons">
+                                    <i class="fa-brands fa-amazon"></i>
+                                    <span class="divider"></span>
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <span>Buy on Amazon & Flipkart</span>
+                            </a>
+                        </div>
+                        <!-- Trust highlights inside Hero -->
+                        <div class="hero-trust-bar">
+                            <div class="trust-item">
+                                <i class="fa-solid fa-star text-gold"></i>
+                                <span><strong>4.8/5 Rated</strong> on Amazon & Flipkart</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fa-solid fa-truck-fast text-rose"></i>
+                                <span><strong>Free Delivery</strong> & COD Available</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fa-solid fa-rotate-left text-green"></i>
+                                <span><strong>7-Day Hassle-Free</strong> Return / Exchange</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                    <div class="hero-bg"
+                        style="background-image: linear-gradient(to right, rgba(20, 5, 10, 0.88) 0%, rgba(20, 10, 14, 0.45) 50%, rgba(20, 10, 14, 0.2) 100%), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=80');">
+                    </div>
+                    <div class="container hero-content">
+                        <div class="hero-tagline-badge highlight-gold">
+                            <i class="fa-solid fa-bolt"></i> Trending Festive & Everyday Styles at Factory Direct Prices
+                        </div>
+                        <h2 class="hero-title">Budget Friendly <span class="gradient-text">Luxury Everyday</span> Looks
+                        </h2>
+                        <p class="hero-desc">
+                            Pure Cotton Anarkalis, Chikankari sets, and Designer Satin Westerns starting at just
+                            <strong>₹499</strong>. Verified genuine fabrics.
+                        </p>
+                        <div class="hero-cta-group">
+                            <a href="#products-section" class="btn btn-primary" onclick="filterByCategory('ethnic')">
+                                Shop Trending Ethnic Wear
+                            </a>
+                            <a href="#marketplace-section" class="btn btn-secondary">
+                                View Verified Reviews
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Navigation Dots -->
+            <div class="slider-dots">
+                <button class="dot active" data-slide="0"></button>
+                <button class="dot" data-slide="1"></button>
+            </div>
+        </section>
+
+        <!-- CATEGORY CIRCLES (Meesho & Myntra style) - Placed directly after Hero -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="subheading">SHOP BY CATEGORY</span>
+                    <h2 class="section-title">Explore Trending Collections</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="category-grid" id="categoryGrid">
+                    <!-- 1. Women Ethnic -->
+                    <div class="category-item" onclick="filterByCategory('ethnic')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80"
+                                alt="Ethnic Wear" loading="lazy">
+                            <span class="cat-pill">Kurtis & Sets</span>
+                        </div>
+                        <span class="category-name">Women Ethnic</span>
+                        <span class="category-offer">Up to 60% OFF</span>
+                    </div>
+
+                    <!-- 2. Western Dresses -->
+                    <div class="category-item" onclick="filterByCategory('western')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=300&q=80"
+                                alt="Western Wear" loading="lazy">
+                            <span class="cat-pill">Maxis & Midis</span>
+                        </div>
+                        <span class="category-name">Western Wear</span>
+                        <span class="category-offer">Starting ₹399</span>
+                    </div>
+
+                    <!-- 3. Co-ord Sets -->
+                    <div class="category-item" onclick="filterByCategory('coord')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80"
+                                alt="Co-ord Sets" loading="lazy">
+                            <span class="cat-pill">Co-Ords</span>
+                        </div>
+                        <span class="category-name">Co-ord Sets</span>
+                        <span class="category-offer">Top Trending</span>
+                    </div>
+
+                    <!-- 4. Festive Sarees -->
+                    <div class="category-item" onclick="filterByCategory('saree')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=300&q=80"
+                                alt="Sarees" loading="lazy">
+                            <span class="cat-pill">Silk & Party</span>
+                        </div>
+                        <span class="category-name">Festive Sarees</span>
+                        <span class="category-offer">Amazon Choice</span>
+                    </div>
+
+                    <!-- 5. Anarkalis & Suits -->
+                    <div class="category-item" onclick="filterByCategory('ethnic')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=300&q=80"
+                                alt="Anarkalis & Suits" loading="lazy">
+                            <span class="cat-pill">Anarkalis</span>
+                        </div>
+                        <span class="category-name">Suits & Sets</span>
+                        <span class="category-offer">Wedding Hit</span>
+                    </div>
+
+                    <!-- 6. Men's Casuals -->
+                    <div class="category-item" onclick="filterByCategory('men')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=300&q=80"
+                                alt="Men's Shirts" loading="lazy">
+                            <span class="cat-pill">Linen Shirts</span>
+                        </div>
+                        <span class="category-name">Men's Casual</span>
+                        <span class="category-offer">Min. 40% OFF</span>
+                    </div>
+
+                    <!-- 7. Men's Festive Ethnic -->
+                    <div class="category-item" onclick="filterByCategory('men')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=300&q=80"
+                                alt="Men's Festive" loading="lazy">
+                            <span class="cat-pill">Nehru Sets</span>
+                        </div>
+                        <span class="category-name">Men's Festive</span>
+                        <span class="category-offer">Festive Edit</span>
+                    </div>
+
+                    <!-- 8. Bestsellers & Top Rated -->
+                    <div class="category-item" onclick="filterByCategory('bestseller')">
+                        <div class="category-img-box">
+                            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=300&q=80"
+                                alt="Top Rated" loading="lazy">
+                            <span class="cat-pill">Top 4.8★</span>
+                        </div>
+                        <span class="category-name">Bestsellers</span>
+                        <span class="category-offer">Flipkart Assured</span>
+                    </div>
+
+                    <!-- 9. Budget Deal Zone -->
+                    <div class="category-item" onclick="filterByCategory('flash')">
+                        <div class="category-img-box flash-box">
+                            <div class="flash-circle-badge">🔥</div>
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80"
+                                alt="Budget Zone" loading="lazy">
+                            <span class="cat-pill flash-pill">Under ₹699</span>
+                        </div>
+                        <span class="category-name">Budget Zone</span>
+                        <span class="category-offer text-rose">Factory Direct Deals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKETPLACE OFFICIAL BADGE BANNER -->
+        <section class="marketplace-showcase-strip" id="marketplace-section">
+            <div class="container">
+                <div class="marketplace-card-container">
+                    <div class="market-intro">
+                        <span class="sub-label">TRUSTED OMNICHANNEL PRESENCE</span>
+                        <h3>Shop "RedValley Fashion" Wherever You Love!</h3>
+                        <p>Order directly through our official website for exclusive brand coupons, OR buy seamlessly
+                            with your existing Amazon and Flipkart Prime accounts.</p>
+                    </div>
+
+                    <div class="marketplace-badges-grid">
+                        <!-- 1. Amazon Official Brand Store Card -->
+                        <div class="market-card amazon-card">
+                            <div class="market-top-stripe amz-stripe"></div>
+                            <div class="market-logo-header">
+                                <div class="mkt-brand-title-wrap">
+                                    <span class="amazon-icon-badge"><i class="fa-brands fa-amazon"></i></span>
+                                    <div class="mkt-brand-names">
+                                        <span class="mkt-store-title">amazon.in</span>
+                                        <span class="mkt-sub-pill amz-prime-pill"><i class="fa-solid fa-bolt"></i>
+                                            prime</span>
+                                    </div>
+                                </div>
+                                <span class="verified-tag amz-verified"><i class="fa-solid fa-circle-check"></i>
+                                    Official Brand Store</span>
+                            </div>
+
+                            <div class="market-body">
+                                <div class="market-card-hero-line">
+                                    <h4>RedValley on Amazon</h4>
+                                    <div class="market-rating-pill amz-rating">
+                                        <span class="star-icons"><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star-half-stroke"></i></span>
+                                        <strong>4.6</strong>
+                                        <span class="reviews-count">(18,400+ Ratings)</span>
+                                    </div>
+                                </div>
+
+                                <div class="market-stats-row">
+                                    <div class="mkt-stat-box amz-stat">
+                                        <i class="fa-solid fa-truck-fast"></i>
+                                        <div>
+                                            <strong>1-Day Delivery</strong>
+                                            <span>Prime Express</span>
+                                        </div>
+                                    </div>
+                                    <div class="mkt-stat-box amz-stat">
+                                        <i class="fa-solid fa-award"></i>
+                                        <div>
+                                            <strong>Amazon's Choice</strong>
+                                            <span>Top Bestseller</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="market-perks-modern">
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon amz-perk"></i>
+                                        <div>
+                                            <strong>Lightning-Fast Prime Delivery:</strong>
+                                            <span>Free 24hr doorstep delivery across 19,000+ PIN codes.</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon amz-perk"></i>
+                                        <div>
+                                            <strong>Amazon A-to-z Guarantee:</strong>
+                                            <span>100% Genuine fabric certified with effortless doorstep returns.</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon amz-perk"></i>
+                                        <div>
+                                            <strong>Seamless Payment:</strong>
+                                            <span>Pay with Amazon Pay Balance, UPI, NetBanking or COD.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="market-tags-strip">
+                                    <span class="tag-title">Popular on Amazon:</span>
+                                    <div class="channel-tags-list">
+                                        <span class="channel-tag">Anarkali Kurtis</span>
+                                        <span class="channel-tag">Tiered Maxis</span>
+                                        <span class="channel-tag">Linen Shirts</span>
+                                    </div>
+                                </div>
+
+                                <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer"
+                                    class="btn-market-action btn-amz-glow">
+                                    <span><i class="fa-brands fa-amazon"></i> Shop on Official Amazon Store</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square action-icon"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2. Flipkart Official Store Card -->
+                        <div class="market-card flipkart-card">
+                            <div class="market-top-stripe fpk-stripe"></div>
+                            <div class="market-logo-header">
+                                <div class="mkt-brand-title-wrap">
+                                    <div class="fpk-brand-badge-box">
+                                        <span class="fpk-name">Flipkart</span>
+                                        <span class="fpk-plus"><i class="fa-solid fa-bolt"></i> Assured</span>
+                                    </div>
+                                </div>
+                                <span class="verified-tag fpk-verified"><i class="fa-solid fa-shield-check"></i>
+                                    Verified Brand Partner</span>
+                            </div>
+
+                            <div class="market-body">
+                                <div class="market-card-hero-line">
+                                    <h4>RedValley on Flipkart</h4>
+                                    <div class="market-rating-pill fpk-rating">
+                                        <span class="star-icons"><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star-half-stroke"></i></span>
+                                        <strong>4.5</strong>
+                                        <span class="reviews-count">(24,800+ Ratings)</span>
+                                    </div>
+                                </div>
+
+                                <div class="market-stats-row">
+                                    <div class="mkt-stat-box fpk-stat">
+                                        <i class="fa-solid fa-certificate"></i>
+                                        <div>
+                                            <strong>Quality Checked</strong>
+                                            <span>Flipkart Assured</span>
+                                        </div>
+                                    </div>
+                                    <div class="mkt-stat-box fpk-stat">
+                                        <i class="fa-solid fa-coins"></i>
+                                        <div>
+                                            <strong>SuperCoins</strong>
+                                            <span>Extra Cashback</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="market-perks-modern">
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon fpk-perk"></i>
+                                        <div>
+                                            <strong>Flipkart Assured Standard:</strong>
+                                            <span>6-level rigorous quality check on every stitch and fabric drop.</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon fpk-perk"></i>
+                                        <div>
+                                            <strong>Earn SuperCoins:</strong>
+                                            <span>Collect reward coins on every purchase to redeem on future
+                                                orders.</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon fpk-perk"></i>
+                                        <div>
+                                            <strong>Pan-India Cash on Delivery:</strong>
+                                            <span>Order with zero advance payment and track live on Flipkart app.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="market-tags-strip">
+                                    <span class="tag-title">Popular on Flipkart:</span>
+                                    <div class="channel-tags-list">
+                                        <span class="channel-tag">Festive Sarees</span>
+                                        <span class="channel-tag">Satin Co-ords</span>
+                                        <span class="channel-tag">Nehru Jackets</span>
+                                    </div>
+                                </div>
+
+                                <a href="https://www.flipkart.com" target="_blank" rel="noopener noreferrer"
+                                    class="btn-market-action btn-fpk-glow">
+                                    <span><i class="fa-solid fa-bolt"></i> Shop on Official Flipkart Store</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square action-icon"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 3. RedValley Direct Brand Website Card -->
+                        <div class="market-card direct-card">
+                            <div class="market-top-stripe direct-stripe"></div>
+                            <div class="market-logo-header">
+                                <div class="mkt-brand-title-wrap">
+                                    <span class="brand-mini-badge">RV</span>
+                                    <div class="mkt-brand-names">
+                                        <span class="mkt-store-title">Official Web Store</span>
+                                        <span class="mkt-sub-pill direct-pill"><i class="fa-solid fa-crown"></i> Best
+                                            Price</span>
+                                    </div>
+                                </div>
+                                <span class="verified-tag direct-verified"><i class="fa-solid fa-tag"></i> Extra 20%
+                                    OFF</span>
+                            </div>
+
+                            <div class="market-body">
+                                <div class="market-card-hero-line">
+                                    <h4>RedValley Direct</h4>
+                                    <div class="market-rating-pill direct-rating">
+                                        <span class="star-icons"><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                        <strong>4.9</strong>
+                                        <span class="reviews-count">(Direct Customer Delight)</span>
+                                    </div>
+                                </div>
+
+                                <div class="market-stats-row">
+                                    <div class="mkt-stat-box direct-stat">
+                                        <i class="fa-solid fa-ticket"></i>
+                                        <div>
+                                            <strong>Code: REDVALLEY20</strong>
+                                            <span>Flat 20% Extra OFF</span>
+                                        </div>
+                                    </div>
+                                    <div class="mkt-stat-box direct-stat">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                        <div>
+                                            <strong>VIP WhatsApp</strong>
+                                            <span>1-Click Live Support</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="market-perks-modern">
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon direct-perk"></i>
+                                        <div>
+                                            <strong>Lowest Factory Price Guarantee:</strong>
+                                            <span>Save up to 20% extra with code <strong>REDVALLEY20</strong> (No
+                                                marketplace commission).</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon direct-perk"></i>
+                                        <div>
+                                            <strong>Free Direct Express Shipping:</strong>
+                                            <span>Zero delivery fees on orders above ₹499 with express priority
+                                                packing.</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check perk-icon direct-perk"></i>
+                                        <div>
+                                            <strong>WhatsApp 1-Click Ordering:</strong>
+                                            <span>Order directly or track your package in real-time on WhatsApp.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="market-tags-strip">
+                                    <span class="tag-title">Direct Exclusives:</span>
+                                    <div class="channel-tags-list">
+                                        <span class="channel-tag">Brand New Drops</span>
+                                        <span class="channel-tag">Free Surprises</span>
+                                        <span class="channel-tag">Instant Exchange</span>
+                                    </div>
+                                </div>
+
+                                <a href="#products-section" class="btn-market-action btn-direct-glow">
+                                    <span><i class="fa-solid fa-sparkles"></i> Shop Direct & Save Extra 20%</span>
+                                    <i class="fa-solid fa-arrow-down action-icon"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASH SALE COUNTDOWN BANNER (Myntra style) -->
+        <section class="flash-deal-strip">
+            <div class="container flash-deal-flex">
+                <div class="flash-info">
+                    <span class="flash-badge"><i class="fa-solid fa-stopwatch"></i> LIMITED TIME OFFER</span>
+                    <h3>Lightning Deals of the Day</h3>
+                    <p>Extra discounts on highest rated items. Instant shipping guaranteed!</p>
+                </div>
+
+                <div class="countdown-clock" id="countdownClock">
+                    <div class="timer-box">
+                        <span class="timer-num" id="hours">06</span>
+                        <span class="timer-lbl">Hours</span>
+                    </div>
+                    <span class="timer-colon">:</span>
+                    <div class="timer-box">
+                        <span class="timer-num" id="minutes">45</span>
+                        <span class="timer-lbl">Mins</span>
+                    </div>
+                    <span class="timer-colon">:</span>
+                    <div class="timer-box">
+                        <span class="timer-num" id="seconds">30</span>
+                        <span class="timer-lbl">Secs</span>
+                    </div>
+                </div>
+
+                <div class="flash-promo-code">
+                    <span>Use Coupon at Checkout:</span>
+                    <div class="coupon-box" onclick="copyCoupon('REDVALLEY20')" title="Click to copy">
+                        <code>REDVALLEY20</code>
+                        <i class="fa-regular fa-copy"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN PRODUCT CATALOG SECTION -->
+        <section class="products-section" id="products-section">
+            <div class="container">
+                <div class="catalog-header-bar">
+                    <div>
+                        <h2 class="catalog-title">Trending Styles at RedValley</h2>
+                        <p class="catalog-subtitle" id="catalogSubtitle">Showing all products with Amazon & Flipkart
+                            verification</p>
+                    </div>
+
+                    <!-- Controls: Filter Chips & Sort -->
+                    <div class="catalog-controls">
+                        <!-- Category Filter Buttons -->
+                        <div class="filter-pills" id="filterPills">
+                            <button class="pill-btn active" data-filter="all">All Styles</button>
+                            <button class="pill-btn" data-filter="ethnic">Ethnic Wear</button>
+                            <button class="pill-btn" data-filter="western">Western</button>
+                            <button class="pill-btn" data-filter="men">Men</button>
+                            <button class="pill-btn" data-filter="bestseller"><i
+                                    class="fa-solid fa-crown text-gold"></i> Bestsellers</button>
+                            <button class="pill-btn" data-filter="amazon"><i class="fa-brands fa-amazon"></i> Amazon
+                                Choice</button>
+                            <button class="pill-btn" data-filter="flipkart"><i class="fa-solid fa-bolt"></i> Flipkart
+                                Assured</button>
+                        </div>
+
+                        <!-- Sort Select -->
+                        <div class="sort-wrapper">
+                            <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort:</label>
+                            <select id="sortSelect">
+                                <option value="featured">Featured / Recommended</option>
+                                <option value="rating">Highest Customer Rating</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="discount">Biggest Discount (%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Injected via script.js -->
+                </div>
+
+                <!-- Empty state if search finds nothing -->
+                <div class="empty-products" id="emptyState" style="display: none;">
+                    <i class="fa-regular fa-face-frown-open empty-icon"></i>
+                    <h3>No Matching Styles Found</h3>
+                    <p>We couldn't find items matching your search or filter. Try a broader search keyword!</p>
+                    <button class="btn btn-secondary" onclick="resetAllFilters()">Reset All Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE REDVALLEY & MARKETPLACE ASSURANCE -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="subheading">THE REDVALLEY PROMISE</span>
+                    <h2 class="section-title">Why 50,000+ Customers Love Us</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon bg-soft-rose">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4>100% Genuine Fabrics</h4>
+                        <p>Every piece is crafted in certified Indian textile mills using premium cotton, georgette, and
+                            linen blends.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon bg-soft-amber">
+                            <i class="fa-brands fa-amazon"></i>
+                        </div>
+                        <h4>Listed on Amazon & Flipkart</h4>
+                        <p>Cross-platform verified seller! Buy from our direct website or use your Prime and Flipkart
+                            Assured accounts.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon bg-soft-green">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4>7 Days Easy Returns</h4>
+                        <p>No questions asked return or exchange. Easy doorstep pickup available in over 19,000+
+                            pincodes across India.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon bg-soft-blue">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h4>Cash on Delivery Available</h4>
+                        <p>Pay comfortably when the package arrives at your door, or pay securely via UPI, Google Pay,
+                            PhonePe & Cards.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMER REVIEWS & MARKETPLACE SOCIAL PROOF -->
+        <section class="reviews-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="subheading">VERIFIED CUSTOMER LOVE</span>
+                    <h2 class="section-title">Reviews From Our Shoppers</h2>
+                    <p class="section-desc">Real reviews from our direct website, Amazon Prime buyers, and Flipkart
+                        customers.</p>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="reviews-grid">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-meta">
+                                <span class="reviewer-avatar">PS</span>
+                                <div>
+                                    <h4 class="reviewer-name">Priya Sharma</h4>
+                                    <span class="review-location">New Delhi &bull; Verified Purchase</span>
+                                </div>
+                            </div>
+                            <span class="review-platform amz-tag"><i class="fa-brands fa-amazon"></i> Amazon
+                                Prime</span>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <h5 class="review-headline">"Quality matches high-end mall brands at 1/3rd the price!"</h5>
+                        <p class="review-body">
+                            Ordered the Maroon Anarkali Kurta set from RedValley. The embroidery work is so delicate and
+                            fabric is pure soft cotton. It arrived next day through Amazon. Truly impressed!
+                        </p>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-meta">
+                                <span class="reviewer-avatar">RK</span>
+                                <div>
+                                    <h4 class="reviewer-name">Rahul Kulkarni</h4>
+                                    <span class="review-location">Pune &bull; Verified Purchase</span>
+                                </div>
+                            </div>
+                            <span class="review-platform fpk-tag"><i class="fa-solid fa-bolt"></i> Flipkart
+                                Assured</span>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <h5 class="review-headline">"Best fitting Linen shirt I have bought online."</h5>
+                        <p class="review-body">
+                            The slim fit linen shirt from RedValley has premium stitching. Color doesn't fade after
+                            wash. Delivered securely in 2 days. RedValley is my go-to fashion brand now.
+                        </p>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-meta">
+                                <span class="reviewer-avatar">AM</span>
+                                <div>
+                                    <h4 class="reviewer-name">Ananya Mukherjee</h4>
+                                    <span class="review-location">Kolkata &bull; Verified Purchase</span>
+                                </div>
+                            </div>
+                            <span class="review-platform direct-tag"><i class="fa-solid fa-bag-shopping"></i> Website
+                                Direct</span>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <h5 class="review-headline">"Used code REDVALLEY20 and got huge discount!"</h5>
+                        <p class="review-body">
+                            Bought directly on their website. Got 20% discount + free shipping. Customer support on
+                            WhatsApp answered my sizing question within 5 minutes. Loved the floral maxi dress!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER & VIP CLUB -->
+        <section class="newsletter-section">
+            <div class="container newsletter-box">
+                <div class="newsletter-content">
+                    <span class="tag">JOIN 75,000+ FASHION ENTHUSIASTS</span>
+                    <h3>Get ₹150 OFF On Your First Order</h3>
+                    <p>Subscribe to RedValley insider alerts for exclusive secret sales, marketplace drop notifications
+                        & festive promo codes.</p>
+
+                    <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+                        <div class="form-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="newsletterEmail" placeholder="Enter your email address or mobile"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Claim ₹150 Voucher</button>
+                    </form>
+                    <div class="newsletter-success" id="newsletterSuccess" style="display: none;">
+                        <i class="fa-solid fa-circle-check text-green"></i> Welcome to the RedValley VIP Club! Coupon
+                        code <strong>WELCOME150</strong> has been sent!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <div class="container footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-col brand-col">
+                    <div class="footer-brand">
+                        <div class="logo-mark">
+                            <img src="redvalley_logo.png" alt="RedValley Fashion"
+                                style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+                        </div>
+                        <span class="footer-brand-name">RedValley Fashion</span>
+                    </div>
+                    <p class="footer-bio" id="footerBio">
+                        RedValley Fashion brings you modern, trendsetting ethnic and contemporary fashion. Built with
+                        love in India, crafted for the global Indian.
+                    </p>
+                    <div class="marketplace-badges-footer">
+                        <span class="tag-title">Also available at:</span>
+                        <div class="badges-row">
+                            <span class="badge-amz-footer"><i class="fa-brands fa-amazon"></i> Amazon Store</span>
+                            <span class="badge-fpk-footer"><i class="fa-solid fa-bolt"></i> Flipkart Assured</span>
+                            <span class="badge-meesho-footer"><i class="fa-solid fa-tags"></i> Meesho Choice</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://instagram.com" id="socialInstagram" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" id="socialFacebook" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://pinterest.com" id="socialPinterest" target="_blank" rel="noopener noreferrer"
+                            aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="https://wa.me/919935904494" id="socialWhatsApp" target="_blank"
+                            rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://youtube.com" id="socialYouTube" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://x.com" id="socialTwitter" target="_blank" rel="noopener noreferrer"
+                            aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Collections</h4>
+                    <ul class="footer-links" id="footerCollectionsList">
+                        <li><a href="#products-section" onclick="filterByCategory('ethnic')">Kurtis & Suit Sets</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('western')">Western Maxi Dresses</a>
+                        </li>
+                        <li><a href="#products-section" onclick="filterByCategory('coord')">Satin Co-ord Sets</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('men')">Men's Casual Shirts</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('saree')">Designer Georgette
+                                Sarees</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('flash')">Flash Deals Under ₹699</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Customer Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openHelpModal('track')">Track Your Order</a></li>
+                        <li><a href="#" onclick="openHelpModal('returns')">7-Day Easy Returns & Exchange</a></li>
+                        <li><a href="#" onclick="openHelpModal('shipping')">Shipping & Delivery Info</a></li>
+                        <li><a href="#" onclick="openHelpModal('faq')">Frequently Asked Questions</a></li>
+                        <li><a href="#" onclick="openHelpModal('terms')">Terms & Privacy Policy</a></li>
+                        <li><a href="#" onclick="openHelpModal('auth')">Check Marketplace Authenticity</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Payment Methods -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Need Help?</h4>
+                    <div class="support-info">
+                        <p id="footerPhone"><i class="fa-solid fa-phone"></i> +91 99359 04494</p>
+                        <p id="footerEmail"><i class="fa-regular fa-envelope"></i> kpyadav755@gmail.com</p>
+                        <p id="footerAddress"><i class="fa-solid fa-location-dot"></i> Plot no 14, shagun vihar colony
+                            near Amrai gaon, takrohi bazar, indra nagar lucknow 226028</p>
+                        <p id="footerTiming"><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 8:00 PM</p>
+                    </div>
+                    <div class="payment-methods">
+                        <span class="pay-title">100% Secure Payments:</span>
+                        <div class="payment-icons">
+                            <span class="pay-pill">UPI</span>
+                            <span class="pay-pill">GPay</span>
+                            <span class="pay-pill">PhonePe</span>
+                            <span class="pay-pill">Paytm</span>
+                            <span class="pay-pill">Cards</span>
+                            <span class="pay-pill">COD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-flex">
+                    <p id="footerCopyright">&copy; 2026 RedValley Fashion. All Rights Reserved. Products proudly listed
+                        on RedValleyFashion.com, Amazon.in & Flipkart.com.</p>
+                    <p class="designer-credit">Designed for Seamless Omnichannel Shopping Experience</p>
+                </div>
+            </div>
+        </footer>
+    </div> <!-- End .page-wrapper -->
+
+    <!-- CART SLIDE-OVER DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart Drawer">
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h3>Shopping Bag</h3>
+                <span class="items-count" id="drawerCount">(0 Items)</span>
+            </div>
+            <button class="close-drawer-btn" id="closeCartBtn" aria-label="Close Cart"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="shipping-progress-box">
+            <div class="shipping-info-text">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span id="shippingProgressMsg">Add ₹499 more for FREE Express Shipping!</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="shippingProgressBar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Dynamically populated or empty message -->
+        </div>
+
+        <!-- Drawer Footer with Pricing & Checkout -->
+        <div class="drawer-footer" id="cartFooter">
+            <!-- Coupon Input -->
+            <div class="cart-coupon-wrap">
+                <div class="coupon-field">
+                    <input type="text" id="cartCouponInput" placeholder="Enter coupon code (try REDVALLEY20)">
+                    <button class="apply-btn" onclick="applyCoupon()">Apply</button>
+                </div>
+                <div class="coupon-feedback" id="couponFeedback"></div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Bag Total (MRP)</span>
+                    <span id="summaryMrp">₹0</span>
+                </div>
+                <div class="price-row text-green">
+                    <span>Product Discount</span>
+                    <span id="summaryDiscount">-₹0</span>
+                </div>
+                <div class="price-row text-green" id="couponRow" style="display: none;">
+                    <span>Coupon Savings</span>
+                    <span id="summaryCoupon">-₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>Convenience / Shipping</span>
+                    <span id="summaryShipping" class="text-green">FREE</span>
+                </div>
+                <div class="price-divider"></div>
+                <div class="price-row total-row">
+                    <span>Total Amount</span>
+                    <span id="summaryTotal">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="drawer-actions">
+                <button class="btn btn-primary btn-checkout" onclick="openCheckoutModal()">
+                    <span>Proceed to Checkout</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div class="marketplace-cart-hint">
+                    <span>Prefer Amazon or Flipkart?</span>
+                    <a href="#marketplace-section" onclick="toggleCartDrawer(false)">Shop our Marketplace listings
+                        &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- WISHLIST DRAWER -->
+    <aside class="cart-drawer wishlist-drawer" id="wishlistDrawer" aria-label="Wishlist Drawer">
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <i class="fa-regular fa-heart text-rose"></i>
+                <h3>My Wishlist</h3>
+                <span class="items-count" id="wishlistDrawerCount">(0 Items)</span>
+            </div>
+            <button class="close-drawer-btn" id="closeWishlistBtn" aria-label="Close Wishlist"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Dynamically populated -->
+        </div>
+    </aside>
+
+    <!-- QUICK VIEW / PRODUCT DETAILS MODAL -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card product-modal-card">
+            <button class="modal-close-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-modal-grid" id="modalProductContent">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SIZE CHART & FIT GUIDE MODAL -->
+    <div class="modal-overlay" id="sizeChartModal">
+        <div class="modal-card size-chart-card">
+            <button class="modal-close-btn" onclick="closeSizeChartModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="size-chart-header">
+                <span class="size-chart-tag"><i class="fa-solid fa-ruler-combined"></i> OFFICIAL FIT GUIDE</span>
+                <h3>RedValley Sizing Guide</h3>
+                <p>Standard Indian measurements to help you pick the perfect fit. Measurements are in
+                    <strong>Inches</strong> by default.</p>
+            </div>
+
+            <!-- Unit Switcher -->
+            <div class="size-unit-toggle">
+                <span class="unit-label">Select Unit:</span>
+                <button class="unit-btn active" id="unitInchesBtn" onclick="switchSizeUnit('inch')">Inches (in)</button>
+                <button class="unit-btn" id="unitCmBtn" onclick="switchSizeUnit('cm')">Centimeters (cm)</button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="size-category-tabs">
+                <button class="size-tab active" id="sizeTabWomen" onclick="switchSizeCategory('women')">
+                    <i class="fa-solid fa-person-dress"></i> Women (Kurtis, Dresses, Co-ords)
+                </button>
+                <button class="size-tab" id="sizeTabMen" onclick="switchSizeCategory('men')">
+                    <i class="fa-solid fa-shirt"></i> Men (Shirts & Formals)
+                </button>
+            </div>
+
+            <!-- Size Table Container -->
+            <div class="size-table-wrap" id="sizeTableContainer">
+                <!-- Dynamic via script.js -->
+            </div>
+
+            <!-- Measurement Tips -->
+            <div class="how-to-measure-box">
+                <h4><i class="fa-solid fa-tape text-rose"></i> How to Measure for the Best Fit</h4>
+                <div class="measure-grid">
+                    <div class="measure-item">
+                        <strong>1. Bust / Chest</strong>
+                        <p>Measure across the fullest part of the chest, keeping tape comfortably level.</p>
+                    </div>
+                    <div class="measure-item">
+                        <strong>2. Waist</strong>
+                        <p>Measure around natural waistline where trousers/kurtis comfortably rest.</p>
+                    </div>
+                    <div class="measure-item">
+                        <strong>3. Hips</strong>
+                        <p>Stand with feet together and measure around the widest part of your hips.</p>
+                    </div>
+                    <div class="measure-item">
+                        <strong>4. Garment Length</strong>
+                        <p>From the shoulder seam down to the lower hemline of the garment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card checkout-modal-card">
+            <button class="modal-close-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-modal-header">
+                <div class="checkout-step-indicator">
+                    <span class="step-num active">1</span>
+                    <span class="step-title">Delivery & Payment</span>
+                </div>
+                <h3>RedValley Express Checkout</h3>
+                <p>100% Safe & Secure Encryption. Cash on Delivery & Instant UPI Available.</p>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+                <div class="checkout-form-grid">
+                    <div class="form-control">
+                        <label>Full Name *</label>
+                        <input type="text" id="checkName" placeholder="e.g. Aarti Sharma" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Mobile Number (For Order Tracking) *</label>
+                        <input type="tel" id="checkPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}"
+                            required>
+                    </div>
+                    <div class="form-control full-width">
+                        <label>Flat / House No. / Street Address *</label>
+                        <input type="text" id="checkAddress" placeholder="Apartment name, Street address" required>
+                    </div>
+                    <div class="form-control">
+                        <label>City *</label>
+                        <input type="text" id="checkCity" placeholder="City" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Pincode *</label>
+                        <input type="text" id="checkPincode" placeholder="6 digit pincode" pattern="[0-9]{6}"
+                            maxlength="6" oninput="checkCheckoutPincode(this.value)" required>
+                        <div class="checkout-pin-status" id="checkoutPincodeStatus"></div>
+                    </div>
+                </div>
+
+                <!-- Live GPS Delivery Pin Detector -->
+                <div class="gps-detect-banner">
+                    <div class="gps-banner-content">
+                        <div class="gps-banner-text">
+                            <strong><i class="fa-solid fa-location-crosshairs text-rose"></i> Live GPS Delivery
+                                Pinning</strong>
+                            <p>Share your exact delivery coordinates so courier navigates straight to your door without
+                                calling.</p>
+                        </div>
+                        <button type="button" class="btn-gps-detect" id="btnDetectLocation"
+                            onclick="detectUserLocation()">
+                            <i class="fa-solid fa-map-pin"></i> <span>Pin My Live Location</span>
+                        </button>
+                    </div>
+                    <div id="gpsStatusMessage" class="gps-status-pill" style="display:none;"></div>
+                    <input type="hidden" id="checkLatitude" value="">
+                    <input type="hidden" id="checkLongitude" value="">
+                </div>
+
+                <!-- Payment Selection -->
+                <div class="payment-selection-box">
+                    <label class="section-label">Select Payment Method:</label>
+                    <div class="payment-options-grid">
+                        <label class="payment-option-card active">
+                            <input type="radio" name="paymentMethod" value="cod" checked>
+                            <div class="option-content">
+                                <div class="option-icon text-green"><i class="fa-solid fa-hand-holding-dollar"></i>
+                                </div>
+                                <div>
+                                    <strong>Cash on Delivery (COD)</strong>
+                                    <p>Pay with cash or UPI at your doorstep</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option-card">
+                            <input type="radio" name="paymentMethod" value="upi">
+                            <div class="option-content">
+                                <div class="option-icon text-blue"><i class="fa-solid fa-qrcode"></i></div>
+                                <div>
+                                    <strong>Instant UPI / QR / NetBanking</strong>
+                                    <p>PhonePe, Google Pay, Paytm, Cards</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Order Final Summary -->
+                <div class="checkout-final-summary">
+                    <div class="summary-line">
+                        <span>Items Total:</span>
+                        <span id="checkoutFinalTotal">₹0</span>
+                    </div>
+                    <div class="summary-line text-green">
+                        <span>Delivery Fee:</span>
+                        <span>FREE</span>
+                    </div>
+                </div>
+
+                <div class="checkout-footer-action">
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="checkoutSubmitBtn">
+                        <i class="fa-solid fa-lock"></i> Place Order Securely (<span id="checkoutBtnAmount">₹0</span>)
+                    </button>
+
+                    <div class="checkout-or-divider">
+                        <span>OR FAST 1-CLICK CHECKOUT</span>
+                    </div>
+
+                    <button type="button" class="btn btn-whatsapp-checkout btn-block"
+                        onclick="handleWhatsAppCheckout()">
+                        <i class="fa-brands fa-whatsapp"></i> Buy via WhatsApp (Fast 1-Click Order)
+                    </button>
+
+                    <p class="security-guarantee"><i class="fa-solid fa-shield-halved text-green"></i> 100% Purchase
+                        Protection &bull; 7-Day Easy Return Guarantee</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="modal-overlay" id="orderSuccessModal">
+        <div class="modal-card order-success-card">
+            <div class="success-animation">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="order-id-label">Order Reference ID: <strong id="placedOrderId">RV-894721</strong></p>
+            <p class="success-msg">
+                Thank you for shopping with <strong>RedValley Fashion</strong>! A confirmation message & tracking link
+                has been dispatched to your mobile number.
+            </p>
+
+            <div class="success-features-box">
+                <div class="s-feature">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Dispatched in 24 Hours</span>
+                </div>
+                <div class="s-feature">
+                    <i class="fa-solid fa-box-check"></i>
+                    <span>Doorstep Delivery in 3-4 Days</span>
+                </div>
+                <div class="s-feature">
+                    <i class="fa-brands fa-amazon"></i>
+                    <span>Track on RedValley App/Site</span>
+                </div>
+            </div>
+
+            <!-- WhatsApp Live Tracking Share -->
+            <div id="successGpsBadge" class="success-gps-pin-box" style="display:none;">
+                <i class="fa-solid fa-location-dot text-rose" style="font-size:1.1rem;"></i>
+                <span><strong>Live Delivery Location Confirmed:</strong> Courier partner will navigate directly to your
+                    GPS pin on Google Maps.</span>
+            </div>
+
+            <div class="success-whatsapp-box">
+                <button class="btn btn-whatsapp-share btn-block" onclick="shareOrderViaWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Get Live Tracking Updates on WhatsApp
+                </button>
+            </div>
+
+            <div class="success-actions">
+                <button class="btn btn-primary" onclick="closeSuccessAndShopMore()">Continue Shopping</button>
+                <button class="btn btn-secondary" onclick="closeSuccessAndShowOrders()"><i
+                        class="fa-solid fa-box-open"></i> View My Orders</button>
+                <a href="#marketplace-section" class="btn btn-secondary" onclick="closeSuccessAndShopMore()">Check
+                    Amazon & Flipkart Store</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER AUTHENTICATION MODAL (Login / Register) -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card auth-modal-card">
+            <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="auth-header">
+                <div class="auth-logo-badge">RV</div>
+                <h3 id="authModalHeading">Login to RedValley</h3>
+                <p id="authModalSubheading">Access your orders, wishlist, and exclusive member discounts</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">New
+                    Account</button>
+            </div>
+
+            <!-- Quick Demo 1-Click Login Card (Convenient for quick testing) -->
+            <div class="demo-login-box">
+                <div class="demo-label"><i class="fa-solid fa-bolt text-gold"></i> Quick Demo Access:</div>
+                <div class="demo-buttons">
+                    <button type="button" class="btn-demo-user"
+                        onclick="quickDemoLogin('Priya Sharma', 'priya.sharma@example.com', '9876543210')">
+                        <i class="fa-solid fa-user-check"></i> Login as Priya Sharma
+                    </button>
+                    <button type="button" class="btn-demo-user"
+                        onclick="quickDemoLogin('Rahul Verma', 'rahul.verma@example.com', '9812345678')">
+                        <i class="fa-solid fa-user-check"></i> Login as Rahul Verma
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-divider-line"><span>OR SIGN IN WITH DETAILS</span></div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div class="form-control">
+                    <label>Mobile Number or Email *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="text" id="loginIdentifier" placeholder="Enter mobile or email" required>
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label>Password *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <div class="form-extra-row">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe" checked> Remember me
+                    </label>
+                    <a href="javascript:void(0)"
+                        onclick="showToast('Password reset link sent to registered email/mobile', 'info')"
+                        class="forgot-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In to Account
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" onsubmit="handleRegisterSubmit(event)" style="display: none;">
+                <div class="form-control">
+                    <label>Full Name *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="regName" placeholder="e.g. Aarti Mehta" required>
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label>Email Address *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="e.g. aarti@example.com" required>
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label>Mobile Number (For Delivery & WhatsApp Alerts) *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="regPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}"
+                            required>
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label>Create Password *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6"
+                            required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <i class="fa-solid fa-user-plus"></i> Create Account & Get ₹150 Voucher
+                </button>
+            </form>
+
+            <div class="auth-footer-note">
+                <p>By proceeding, you agree to RedValley's <a href="javascript:void(0)"
+                        onclick="openHelpModal('terms')">Terms of Service</a> & <a href="javascript:void(0)"
+                        onclick="openHelpModal('terms')">Privacy Policy</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER NOW / DIRECT ENQUIRY MODAL -->
+    <div class="modal-overlay" id="enquiryModal">
+        <div class="modal-card enquiry-modal-card">
+            <button class="modal-close-btn" onclick="closeEnquiryModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="enquiry-modal-header">
+                <div class="enq-badge"><i class="fa-solid fa-bolt"></i> DIRECT FACTORY ORDER</div>
+                <h3 id="enqModalTitle">Order Now &bull; RedValley Fashion</h3>
+                <p>Fill your details below. Our team will contact you directly on WhatsApp / Phone to confirm your order
+                    &amp; dispatch!</p>
+            </div>
+
+            <!-- Product Summary Bar inside Form -->
+            <div class="enquiry-product-preview" id="enqProductPreview">
+                <img src="" id="enqImg" alt="Product">
+                <div class="enq-preview-details">
+                    <h4 id="enqTitle">Product Title</h4>
+                    <div class="enq-price-row">
+                        <span class="enq-cur-price" id="enqPrice">₹0</span>
+                        <span class="enq-mrp" id="enqMrp">₹0</span>
+                        <span class="enq-discount" id="enqDiscount">0% OFF</span>
+                    </div>
+                    <div class="enq-perk-tags">
+                        <span><i class="fa-solid fa-truck-fast"></i> Free Delivery</span>
+                        <span><i class="fa-solid fa-hand-holding-dollar"></i> Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enquiry Form -->
+            <form id="enquiryForm" onsubmit="handleEnquirySubmit(event)">
+                <input type="hidden" id="enqProductId" value="">
+                <input type="hidden" id="enqProductPrice" value="0">
+                <input type="hidden" id="enqProductTitle" value="">
+                <input type="hidden" id="enqProductImage" value="">
+
+                <div class="enq-grid-2">
+                    <div class="form-control">
+                        <label>Your Full Name *</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="enqCustomerName" placeholder="e.g. Priya Sharma / Rahul Kumar"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label>Mobile / WhatsApp Number *</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-brands fa-whatsapp" style="color:#25d366;"></i>
+                            <input type="tel" id="enqCustomerPhone" placeholder="10-digit mobile number"
+                                pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="enq-grid-3">
+                    <div class="form-control">
+                        <label>Select Size *</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-ruler"></i>
+                            <select id="enqSize" class="enq-select" required>
+                                <option value="S">S (Small)</option>
+                                <option value="M" selected>M (Medium)</option>
+                                <option value="L">L (Large)</option>
+                                <option value="XL">XL (X-Large)</option>
+                                <option value="XXL">XXL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label>Quantity *</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                            <input type="number" id="enqQuantity" value="1" min="1" max="50" onchange="updateEnqTotal()"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label>City &amp; State *</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="enqCity" placeholder="e.g. Lucknow, UP" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label>Complete Delivery Address (House/Colony/Pincode)</label>
+                    <div class="input-icon-wrap">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <input type="text" id="enqAddress" placeholder="Plot/Flat no., Landmark, Pincode">
+                    </div>
+                </div>
+
+                <div class="enq-contact-pref-row">
+                    <label class="pref-label">Preferred Contact Mode:</label>
+                    <div class="pref-options">
+                        <label class="pref-radio">
+                            <input type="radio" name="enqContactPref" value="WhatsApp" checked>
+                            <span><i class="fa-brands fa-whatsapp text-green"></i> WhatsApp Chat</span>
+                        </label>
+                        <label class="pref-radio">
+                            <input type="radio" name="enqContactPref" value="Phone Call">
+                            <span><i class="fa-solid fa-phone text-blue"></i> Phone Call</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label>Any Note / Question for Store? (Optional)</label>
+                    <input type="text" id="enqNotes"
+                        placeholder="e.g. Need urgent delivery by Friday, or send color options">
+                </div>
+
+                <!-- Total Amount Summary Strip -->
+                <div class="enq-total-strip">
+                    <div>
+                        <span>Estimated Total:</span>
+                        <strong id="enqTotalSummary">₹0</strong>
+                    </div>
+                    <span class="enq-cod-pill"><i class="fa-solid fa-shield-halved"></i> Pay on Delivery (COD)</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="enq-modal-buttons">
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="enqSubmitBtn">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Order &bull; Get Call / WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-whatsapp-direct btn-block"
+                        onclick="orderCurrentProductViaWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i> Or Order Directly via WhatsApp Now
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Confirmation Screen (hidden initially) -->
+            <div id="enquirySuccessBox" class="enquiry-success-box" style="display: none;">
+                <div class="success-icon-wrap">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3>Order Enquiry Submitted! 🎉</h3>
+                <p class="enq-num-badge">Reference: <strong id="successEnqNumber">ENQ-2026-XXXX</strong></p>
+                <p class="success-desc">
+                    Thank you, <strong id="successCustomerName">Customer</strong>! We have received your order request
+                    for <strong id="successProductName">Product</strong>.
+                    Our RedValley executive will contact you shortly on <strong id="successPhone">9935904494</strong> to
+                    confirm details and dispatch your order.
+                </p>
+                <div class="success-actions">
+                    <a id="successWhatsAppLink" href="#" target="_blank" class="btn btn-whatsapp-direct">
+                        <i class="fa-brands fa-whatsapp"></i> Chat with Us on WhatsApp Now
+                    </a>
+                    <button type="button" class="btn btn-secondary" onclick="closeEnquiryModal()">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY ORDERS MODAL -->
+    <div class="modal-overlay" id="ordersModal">
+        <div class="modal-card orders-modal-card">
+            <button class="modal-close-btn" onclick="closeOrdersModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="orders-modal-header">
+                <div class="orders-header-title">
+                    <div class="orders-icon-mark"><i class="fa-solid fa-boxes-packing"></i></div>
+                    <div>
+                        <h3>My Order History</h3>
+                        <p id="ordersSubtitle">Track delivery status, view invoices, or re-order</p>
+                    </div>
+                </div>
+                <div class="orders-header-actions">
+                    <button class="btn btn-secondary btn-sm" onclick="seedSampleOrders()"><i
+                            class="fa-solid fa-rotate"></i> Load Sample Orders</button>
+                </div>
+            </div>
+
+            <!-- Marketplace Notice Box in Orders -->
+            <div class="orders-marketplace-hint">
+                <i class="fa-brands fa-amazon text-gold"></i>
+                <i class="fa-solid fa-bolt text-blue"></i>
+                <span><strong>Marketplace Notice:</strong> Orders placed directly on our official site appear below. For
+                    orders placed via our Amazon or Flipkart storefronts, please track them inside your respective
+                    Amazon/Flipkart accounts.</span>
+            </div>
+
+            <!-- Orders Container -->
+            <div class="orders-list-container" id="ordersListContainer">
+                <!-- Dynamically injected via script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP / INFO MODAL (For footer links) -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-card help-modal-card">
+            <button class="modal-close-btn" onclick="closeHelpModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="helpModalBody"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- MOBILE BOTTOM NAVIGATION (Like Meesho / Myntra mobile app) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="#" class="mobile-nav-btn active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#products-section" class="mobile-nav-btn">
+            <i class="fa-solid fa-border-all"></i>
+            <span>Categories</span>
+        </a>
+        <button class="mobile-nav-btn" onclick="openOrdersModal()">
+            <div class="icon-wrap">
+                <i class="fa-solid fa-box-open"></i>
+                <span class="mobile-badge" id="mobileOrdersCount">0</span>
+            </div>
+            <span>My Orders</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="toggleWishlistDrawer(true)">
+            <div class="icon-wrap">
+                <i class="fa-regular fa-heart"></i>
+                <span class="mobile-badge" id="mobileWishlistCount">0</span>
+            </div>
+            <span>Wishlist</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="toggleCartDrawer(true)">
+            <div class="icon-wrap">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="mobile-badge" id="mobileCartCount">0</span>
+            </div>
+            <span>Bag</span>
+        </button>
+    </nav>
+
+    <!-- FLOATING WHATSAPP SUPPORT BUTTON -->
+    <a href="https://wa.me/919935904494?text=Hi%20RedValley%20Fashion,%20I%20have%20an%20inquiry%20about%20your%20products!"
+        id="floatingWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="floating-whatsapp"
+        title="Chat with RedValley Support on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="wa-tooltip">Order Help &bull; Chat with Us</span>
+    </a>
+
+    <!-- Active Horizontal Scroll Elimination & Auto-Clamp Engine -->
+    <script>
+        (function () {
+            // Strictly reset any horizontal displacement
+            function lockHorizontal() {
+                if (window.scrollX !== 0 || window.pageXOffset !== 0) {
+                    window.scrollTo(0, window.pageYOffset || window.scrollY);
+                }
+                if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
+                if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
+            }
+
+            window.addEventListener('scroll', lockHorizontal, { passive: true });
+            window.addEventListener('resize', lockHorizontal, { passive: true });
+            window.addEventListener('orientationchange', lockHorizontal, { passive: true });
+
+            // Prevent touch pan horizontally across viewport
+            document.addEventListener('touchmove', function (e) {
+                if (window.scrollX !== 0 || window.pageXOffset !== 0) {
+                    window.scrollTo(0, window.pageYOffset || window.scrollY);
+                }
+            }, { passive: true });
+
+            // Proactively audit and constrain any top container that exceeds screen width
+            function constrainElements() {
+                const vw = document.documentElement.clientWidth || window.innerWidth;
+                const topSections = document.querySelectorAll('.page-wrapper > section, .page-wrapper > header, .page-wrapper > footer, .page-wrapper > aside');
+                topSections.forEach(el => {
+                    if (el.scrollWidth > vw) {
+                        el.style.maxWidth = '100%';
+                        el.style.boxSizing = 'border-box';
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', constrainElements);
+            window.addEventListener('resize', constrainElements);
+            window.addEventListener('load', constrainElements);
+        })();
+    </script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="script.js?v=19.0"></script>
+</body>
+
+</html>
