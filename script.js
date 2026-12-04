@@ -3,177 +3,283 @@
  * Omnichannel storefront with Amazon & Flipkart integration
  */
 
-// --- PRODUCT CATALOG DATA ---
+// --- PRODUCT CATALOG DATA (Men's Track Pants, Lowers & Sports Shorts) ---
 const PRODUCTS_DATA = [
     {
         id: 1,
-        title: "Maroon Embroidered Anarkali Kurti & Pant Set with Dupatta",
+        title: "RedValley Fleece Track Pant",
         brand: "RedValley",
-        category: "ethnic",
-        price: 899,
-        mrp: 2499,
-        rating: 4.8,
-        reviews: 2410,
+        sku: "RVTPH103F",
+        category: "track-pants",
+        price: 595,
+        mrp: 1195,
+        rating: 4.9,
+        reviews: 1840,
         badge: "bestseller",
-        badgeText: "Bestseller",
+        badgeText: "370 GSM Winter Fleece",
         marketplace: "both",
         marketplaceChoice: "Amazon's Choice",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80",
-        sizes: ["S", "M", "L", "XL", "XXL"],
-        fabric: "Pure Cotton Blend with Gold Gotta Patti Work",
-        desc: "Grace any festive celebration with our iconic RedValley Maroon Anarkali. Crafted with soft breathable cotton, delicate zari embroidery on the yoke, and paired with matching straight pants and a flowy chiffon dupatta. Loved by 18,000+ customers on Amazon & Flipkart."
+        primaryImage: "images/products/rvtph103f.jpg",
+        secondaryImage: "images/products/rvtph103f.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue",
+        colorsList: ["Black", "Blue"],
+        fabric: "P.C Fleece 370 GSM",
+        weight: "550 g",
+        dimensions: "14 x 16 inch",
+        desc: "Heavyweight 370 GSM P.C brushed fleece men's track pant built for winter warmth, gym warmups, and daily comfort. Elastic drawstring waist with deep pockets."
     },
     {
         id: 2,
-        title: "Floral Printed Tiered Georgette Western Maxi Dress",
+        title: "RedValley Taiwan 4 Way Lycra Track Pant",
         brand: "RedValley",
-        category: "western",
-        price: 749,
-        mrp: 1899,
-        rating: 4.7,
-        reviews: 1850,
+        sku: "RVTPL202",
+        category: "lycra-lowers",
+        price: 455,
+        mrp: 995,
+        rating: 4.8,
+        reviews: 2190,
         badge: "amazon",
-        badgeText: "Amazon Prime Pick",
+        badgeText: "4-Way Stretch",
         marketplace: "both",
-        marketplaceChoice: "Top Trending",
+        marketplaceChoice: "Amazon Prime Pick",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
-        sizes: ["XS", "S", "M", "L", "XL"],
-        fabric: "Premium Poly-Georgette with Soft Crepe Lining",
-        desc: "Float through brunch dates or evening get-togethers in this lightweight tiered maxi dress. Features a flattering V-neckline, smocked waist for the perfect cinch, and fluttering ruffles. Non-see-through lining included."
+        primaryImage: "images/products/rvtpl202.jpg",
+        secondaryImage: "images/products/rvtpl202.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue",
+        colorsList: ["Black", "Blue"],
+        fabric: "Taiwan 4 Way Lycra",
+        weight: "400 g",
+        dimensions: "12 x 14 inch",
+        desc: "Engineered with authentic Taiwan 4-Way Stretch Lycra (400 g) for unrestricted mobility during workouts, running, and activewear travel."
     },
     {
         id: 3,
-        title: "Chic Rose Dust Satin 2-Piece Notch Collar Co-ord Set",
+        title: "RedValley Track PC Cotton Pant",
         brand: "RedValley",
-        category: "coord",
-        price: 999,
-        mrp: 2999,
-        rating: 4.9,
-        reviews: 940,
-        badge: "hot",
-        badgeText: "Myntra Vibe",
+        sku: "RVTPH102",
+        category: "track-pants",
+        price: 395,
+        mrp: 845,
+        rating: 4.7,
+        reviews: 2640,
+        badge: "flipkart",
+        badgeText: "PC Cotton Hit",
         marketplace: "both",
         marketplaceChoice: "Flipkart Assured",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80",
-        sizes: ["S", "M", "L", "XL"],
-        fabric: "Heavy Korean Glossy Satin Blend",
-        desc: "Turn heads effortlessly! RedValley's signature co-ord set comes with a tailored button-down notch collar blazer shirt and relaxed high-waist straight fit trousers. Perfect for travel, airport looks, and party dinners."
+        primaryImage: "images/products/rvtph102.jpg",
+        secondaryImage: "images/products/rvtph102.jpg",
+        sizes: ["M", "L", "XL"],
+        colors: "Black, Blue, Light Grey, Dark Grey",
+        colorsList: ["Black", "Blue", "Light Grey", "Dark Grey"],
+        fabric: "P.C Cotton",
+        weight: "300 g",
+        dimensions: "10 x 14 inch",
+        desc: "All-season 300 g P.C Cotton men's lower available in 4 classic everyday shades. Soft skin-friendly knit ideal for lounging and casual outings."
     },
     {
         id: 4,
-        title: "Men's Classic Slim-Fit Mandarin Collar Pure Linen Shirt",
+        title: "RedValley Lycra Track Pant",
         brand: "RedValley",
-        category: "men",
-        price: 649,
-        mrp: 1499,
-        rating: 4.6,
-        reviews: 3120,
-        badge: "flipkart",
-        badgeText: "Flipkart Bestseller",
+        sku: "RVTPL101",
+        category: "lycra-lowers",
+        price: 315,
+        mrp: 645,
+        rating: 4.7,
+        reviews: 3410,
+        badge: "hot",
+        badgeText: "5 Color Variants",
         marketplace: "both",
-        marketplaceChoice: "Flipkart Assured",
+        marketplaceChoice: "Flipkart Bestseller",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80",
-        sizes: ["38 (M)", "40 (L)", "42 (XL)", "44 (XXL)"],
-        fabric: "100% Breathable Organic Cotton-Linen",
-        desc: "Elevated casual sophistication. Our classic linen shirt features a stylish mandarin neck, curved hemline, and anti-shrink enzyme wash finish. Keeps you crisp and cool all day."
+        primaryImage: "images/products/rvtpl101.jpg",
+        secondaryImage: "images/products/rvtpl101.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue, Light Grey, Royal Blue, Bottle Green",
+        colorsList: ["Black", "Blue", "Light Grey", "Royal Blue", "Bottle Green"],
+        fabric: "2 Way Lycra",
+        weight: "250 g",
+        dimensions: "10 x 14 inch",
+        desc: "Lightweight 2-Way Lycra men's sports lower available in 5 vibrant shades with deep pockets and everyday stretch comfort."
     },
     {
         id: 5,
-        title: "Ruby Red Embroidered Festive Silk Blend Saree with Blouse",
+        title: "RedValley N.S Lycra Track Pant",
         brand: "RedValley",
-        category: "saree",
-        price: 1199,
-        mrp: 3499,
+        sku: "RVTPN301",
+        category: "lycra-lowers",
+        price: 295,
+        mrp: 695,
         rating: 4.8,
-        reviews: 1420,
+        reviews: 1980,
         badge: "bestseller",
-        badgeText: "Festive Hit",
-        marketplace: "both",
-        marketplaceChoice: "Amazon Prime",
-        amazonLink: "https://www.amazon.in",
-        flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
-        sizes: ["Free Size (5.5m + 0.8m Blouse)"],
-        fabric: "Soft Kanjeevaram Art Silk with Woven Zari Border",
-        desc: "A timeless masterpiece designed for weddings and festivities. Rich crimson red base with golden floral zari jaal and a designer heavy pallu. Comes with unstitched matching blouse piece."
-    },
-    {
-        id: 6,
-        title: "Lucknowi Handcrafted Chikankari Straight Cotton Kurti",
-        brand: "RedValley",
-        category: "ethnic",
-        price: 499,
-        mrp: 1299,
-        rating: 4.7,
-        reviews: 4890,
-        badge: "hot",
-        badgeText: "Factory Bestseller",
+        badgeText: "Quick-Dry NS",
         marketplace: "both",
         marketplaceChoice: "Amazon & Flipkart Hit",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-        sizes: ["S", "M", "L", "XL", "XXL", "3XL"],
-        fabric: "100% Cambric Mulmul Cotton",
-        desc: "Traditional Lucknowi craftsmanship meets everyday modern comfort. Intricate floral bakhiya and phanda embroidery across front panel. Super soft, cooling fabric ideal for daily college and office wear."
+        primaryImage: "images/products/rvtpn301.jpg",
+        secondaryImage: "images/products/rvtpn301.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue, Dark Grey",
+        colorsList: ["Black", "Blue", "Dark Grey"],
+        fabric: "N.S Taiwan",
+        weight: "200 g",
+        dimensions: "10 x 14 inch",
+        desc: "Featherlight 200 g N.S Taiwan activewear track pant designed for running, cricket, and gym sessions with breathable weave."
     },
     {
-        id: 7,
-        title: "Men's Royal Festive Jacquard Nehru Jacket & Kurta Set",
+        id: 6,
+        title: "RedValley Track Pant",
         brand: "RedValley",
-        category: "men",
-        price: 1249,
-        mrp: 3299,
-        rating: 4.8,
-        reviews: 820,
-        badge: "amazon",
-        badgeText: "Amazon's Choice",
-        marketplace: "both",
-        marketplaceChoice: "Amazon's Choice",
-        amazonLink: "https://www.amazon.in",
-        flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
-        sizes: ["38", "40", "42", "44"],
-        fabric: "Banarasi Silk Blend Jacquard",
-        desc: "Complete your ethnic dapper look for weddings, Diwali, and poojas. Includes a structured textured Nehru Modi jacket, straight knee-length kurta, and churidar pajama."
-    },
-    {
-        id: 8,
-        title: "Lavender Bloom Smocked Fit & Flare Midi Dress",
-        brand: "RedValley",
-        category: "western",
-        price: 599,
-        mrp: 1499,
+        sku: "RVTPH101",
+        category: "track-pants",
+        price: 365,
+        mrp: 995,
         rating: 4.6,
-        reviews: 1270,
+        reviews: 1540,
         badge: "flipkart",
-        badgeText: "Flipkart Trend",
+        badgeText: "Spun Sinker Fit",
         marketplace: "both",
         marketplaceChoice: "Flipkart Assured",
         amazonLink: "https://www.amazon.in",
         flipkartLink: "https://www.flipkart.com",
-        primaryImage: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
-        secondaryImage: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
-        sizes: ["S", "M", "L", "XL"],
-        fabric: "Cotton-Rayon Dobby Blend",
-        desc: "Pastel elegance at its finest. Featuring stretchable smocked bodice, sweetheart neck with puff sleeves, and a breezy A-line flare that moves gracefully with every step."
+        primaryImage: "images/products/rvtph101.jpg",
+        secondaryImage: "images/products/rvtph101.jpg",
+        sizes: ["M", "L", "XL"],
+        colors: "Black, Blue, Light Grey",
+        colorsList: ["Black", "Blue", "Light Grey"],
+        fabric: "Spun Sinker",
+        weight: "250 g",
+        dimensions: "10 x 14 inch",
+        desc: "Classic Spun Sinker knit men's lower (250 g) with soft brushed feel, anti-pilling finish, and durable dual stitching."
+    },
+    {
+        id: 7,
+        title: "RedValley N.S Shorts Sports Wear for Men",
+        brand: "RedValley",
+        sku: "RVSN302",
+        category: "shorts",
+        price: 275,
+        mrp: 745,
+        rating: 4.8,
+        reviews: 2870,
+        badge: "amazon",
+        badgeText: "Sports & Gym",
+        marketplace: "both",
+        marketplaceChoice: "Amazon's Choice",
+        amazonLink: "https://www.amazon.in",
+        flipkartLink: "https://www.flipkart.com",
+        primaryImage: "images/products/rvsn302.jpg",
+        secondaryImage: "images/products/rvsn302.jpg",
+        sizes: ["M", "L", "XL"],
+        colors: "Black, Blue, Light Grey",
+        colorsList: ["Black", "Blue", "Light Grey"],
+        fabric: "N.S Taiwan",
+        weight: "150 g",
+        dimensions: "6 x 8 inch",
+        desc: "Ultra-light 150 g N.S Taiwan men's athletic shorts built for high-intensity workouts, running, and summer sports."
+    },
+    {
+        id: 8,
+        title: "RedValley P.C Double Strip Shorts for Men",
+        brand: "RedValley",
+        sku: "RVSH104",
+        category: "shorts",
+        price: 275,
+        mrp: 745,
+        rating: 4.7,
+        reviews: 2210,
+        badge: "hot",
+        badgeText: "Double Strip Hit",
+        marketplace: "both",
+        marketplaceChoice: "Flipkart Bestseller",
+        amazonLink: "https://www.amazon.in",
+        flipkartLink: "https://www.flipkart.com",
+        primaryImage: "images/products/rvsh104.jpg",
+        secondaryImage: "images/products/rvsh104.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue",
+        colorsList: ["Black", "Blue"],
+        fabric: "Spun Sinker",
+        weight: "200 g",
+        dimensions: "6 x 8 inch",
+        desc: "Sporty double-stripe side-taped men's shorts crafted in 200 g Spun Sinker knit for gym, morning walks, and casual wear."
+    },
+    {
+        id: 9,
+        title: "RedValley Print Shorts for Men",
+        brand: "RedValley",
+        sku: "RVSN303",
+        category: "shorts",
+        price: 325,
+        mrp: 655,
+        rating: 4.7,
+        reviews: 1360,
+        badge: "flipkart",
+        badgeText: "Printed Summer Edit",
+        marketplace: "both",
+        marketplaceChoice: "Flipkart Trend",
+        amazonLink: "https://www.amazon.in",
+        flipkartLink: "https://www.flipkart.com",
+        primaryImage: "images/products/rvsn303.jpg",
+        secondaryImage: "images/products/rvsn303.jpg",
+        sizes: ["M", "L", "XL"],
+        colors: "Blue Print, Light Blue Print",
+        colorsList: ["Blue Print", "Light Blue Print"],
+        fabric: "P.C",
+        weight: "150 g",
+        dimensions: "6 x 8 inch",
+        desc: "Fresh summer-ready 150 g P.C printed shorts for men in Blue Print and Light Blue Print designs for comfort lounging & travel."
+    },
+    {
+        id: 10,
+        title: "RedValley Cotton Cargo Track Pant for Men",
+        brand: "RedValley",
+        sku: "RVTPC404",
+        category: "cargo",
+        price: 415,
+        mrp: 995,
+        rating: 4.9,
+        reviews: 2940,
+        badge: "bestseller",
+        badgeText: "Multi-Pocket Cargo",
+        marketplace: "both",
+        marketplaceChoice: "Amazon's Choice",
+        amazonLink: "https://www.amazon.in",
+        flipkartLink: "https://www.flipkart.com",
+        primaryImage: "images/products/rvtpc404.jpg",
+        secondaryImage: "images/products/rvtpc404.jpg",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: "Black, Blue, Green",
+        colorsList: ["Black", "Blue", "Green"],
+        fabric: "P.C Cargo",
+        weight: "350 g",
+        dimensions: "10 x 14 inch",
+        desc: "Rugged yet super-comfortable 350 g P.C Cargo men's track pant with spacious utility flap pockets and modern streetwear fit."
     }
 ];
+
+function getColorSwatchStyle(colorName) {
+    const c = (colorName || '').trim().toLowerCase();
+    if (c === 'black') return 'background:#181a20;';
+    if (c === 'blue') return 'background:#1e3a8a;';
+    if (c === 'royal blue') return 'background:#2563eb;';
+    if (c === 'light grey' || c === 'light gray') return 'background:#cbd5e1; border-color:#94a3b8;';
+    if (c === 'dark grey' || c === 'dark gray') return 'background:#4b5563;';
+    if (c === 'bottle green') return 'background:#064e3b;';
+    if (c === 'green') return 'background:#15803d;';
+    if (c === 'blue print') return 'background:linear-gradient(135deg,#1e40af 0%,#60a5fa 50%,#1e3a8a 100%);';
+    if (c === 'light blue print') return 'background:linear-gradient(135deg,#38bdf8 0%,#bae6fd 50%,#60a5fa 100%);';
+    return 'background:#64748b;';
+}
 
 // --- APP STATE & LOCAL STORAGE ---
 let state = {
@@ -228,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Global store settings cache
 let SITE_SETTINGS = {
     store_name: 'RedValley',
-    tagline: 'FASHION • INDIA',
+    tagline: "MEN'S LOWERS & SPORTSWEAR",
     logo_url: 'redvalley_logo.png',
     phone: '9935904494',
     whatsapp_number: '9935904494',
@@ -268,7 +374,7 @@ function applySiteSettings(s) {
         document.querySelectorAll('.logo-title').forEach(el => el.textContent = s.store_name.toUpperCase());
         document.querySelectorAll('.mobile-logo-title').forEach(el => el.textContent = s.store_name + ' Fashion');
         document.querySelectorAll('.footer-brand-name').forEach(el => el.textContent = s.store_name + ' Fashion');
-        document.title = `${s.store_name} Fashion | Trendy Ethnic & Western Wear`;
+        document.title = `${s.store_name} Fashion | Men's Track Pants, Lowers & Sports Shorts`;
     }
     if (s.tagline) {
         document.querySelectorAll('.logo-tagline').forEach(el => el.innerHTML = s.tagline);
@@ -457,10 +563,15 @@ async function syncProductsWithDB() {
         if (data.success && data.products && data.products.length > 0) {
             PRODUCTS_DATA.length = 0;
             data.products.forEach(p => {
+                const colorsStr = p.colors || 'Black, Blue';
+                const colorsArr = Array.isArray(p.colors_list) && p.colors_list.length > 0
+                    ? p.colors_list
+                    : colorsStr.split(',').map(c => c.trim()).filter(Boolean);
                 PRODUCTS_DATA.push({
                     id: parseInt(p.id),
                     title: p.title,
-                    brand: p.brand || 'Ruchi Unique',
+                    brand: p.brand || 'RedValley',
+                    sku: p.sku || '',
                     category: p.category,
                     price: parseFloat(p.price),
                     mrp: parseFloat(p.mrp),
@@ -474,9 +585,13 @@ async function syncProductsWithDB() {
                     flipkartLink: p.flipkart_link || 'https://www.flipkart.com',
                     primaryImage: p.primary_image,
                     secondaryImage: p.secondary_image || p.primary_image,
-                    sizes: Array.isArray(p.sizes) ? p.sizes : (p.sizes ? p.sizes.split(',').map(s=>s.trim()) : ['S','M','L']),
-                    fabric: p.fabric,
-                    desc: p.description
+                    sizes: Array.isArray(p.sizes) ? p.sizes : (p.sizes ? p.sizes.split(',').map(s=>s.trim()) : ['M','L','XL']),
+                    colors: colorsStr,
+                    colorsList: colorsArr,
+                    fabric: p.fabric || '',
+                    weight: p.weight || '',
+                    dimensions: p.dimensions || '',
+                    desc: p.description || ''
                 });
             });
             renderProducts();
@@ -759,11 +874,11 @@ function renderProducts() {
         if (state.currentCategory === 'bestseller') {
             filtered = filtered.filter(p => p.badge === 'bestseller' || p.rating >= 4.8);
         } else if (state.currentCategory === 'amazon') {
-            filtered = filtered.filter(p => p.badge === 'amazon' || p.marketplaceChoice.includes('Amazon'));
+            filtered = filtered.filter(p => p.badge === 'amazon' || (p.marketplaceChoice && p.marketplaceChoice.includes('Amazon')));
         } else if (state.currentCategory === 'flipkart') {
-            filtered = filtered.filter(p => p.badge === 'flipkart' || p.marketplaceChoice.includes('Flipkart'));
+            filtered = filtered.filter(p => p.badge === 'flipkart' || (p.marketplaceChoice && p.marketplaceChoice.includes('Flipkart')));
         } else if (state.currentCategory === 'flash') {
-            filtered = filtered.filter(p => p.price <= 699);
+            filtered = filtered.filter(p => p.price <= 350);
         } else {
             filtered = filtered.filter(p => p.category === state.currentCategory);
         }
@@ -773,9 +888,11 @@ function renderProducts() {
     if (state.searchQuery) {
         filtered = filtered.filter(p => 
             p.title.toLowerCase().includes(state.searchQuery) ||
+            (p.sku && p.sku.toLowerCase().includes(state.searchQuery)) ||
+            (p.colors && p.colors.toLowerCase().includes(state.searchQuery)) ||
             p.category.toLowerCase().includes(state.searchQuery) ||
-            p.fabric.toLowerCase().includes(state.searchQuery) ||
-            p.desc.toLowerCase().includes(state.searchQuery)
+            (p.fabric && p.fabric.toLowerCase().includes(state.searchQuery)) ||
+            (p.desc && p.desc.toLowerCase().includes(state.searchQuery))
         );
     }
 
@@ -820,6 +937,10 @@ function renderProducts() {
         if (product.badge === 'flipkart') badgeClass = 'tag-flipkart';
         if (product.badge === 'hot') badgeClass = 'tag-hot';
 
+        const colorsArr = Array.isArray(product.colorsList) && product.colorsList.length > 0
+            ? product.colorsList
+            : (product.colors ? product.colors.split(',').map(c => c.trim()).filter(Boolean) : ['Black', 'Blue']);
+
         return `
             <div class="product-card" data-id="${product.id}">
                 <div class="card-media-wrap" onclick="openProductModal(${product.id})">
@@ -842,18 +963,25 @@ function renderProducts() {
                         <span class="rating-count-card">| ${product.reviews}</span>
                     </div>
 
-                    <span class="scarcity-pill-card"><i class="fa-solid fa-fire"></i> Only ${(product.id % 3) + 2} Left</span>
+                    <span class="scarcity-pill-card"><i class="fa-solid fa-bolt"></i> ${product.sku ? 'SKU: ' + product.sku : 'Ready Stock'}</span>
                 </div>
 
                 <div class="card-details">
-                    <span class="product-brand">${product.brand} Fashion</span>
+                    <span class="product-brand">${product.brand} Menswear ${product.fabric ? '&bull; ' + product.fabric : ''}</span>
                     <h3 class="product-name" onclick="openProductModal(${product.id})">${product.title}</h3>
                     
-                    <!-- Marketplace presence label -->
-                    <div class="card-marketplace-tag">
-                        <span>Also On:</span>
-                        <span class="tag-amz" title="Listed on Amazon Prime"><i class="fa-brands fa-amazon"></i></span>
-                        <span class="tag-fpk" title="Listed on Flipkart Assured"><i class="fa-solid fa-bolt"></i> Flipkart</span>
+                    <!-- Colour Variant Swatches & Sizes -->
+                    <div class="card-variant-strip" onclick="openProductModal(${product.id})">
+                        <div class="swatch-dots-row" title="Available Colours: ${product.colors || colorsArr.join(', ')}">
+                            ${colorsArr.map(col => `<span class="color-swatch-dot" style="${getColorSwatchStyle(col)}" title="${col}"></span>`).join('')}
+                            <span class="swatch-label-txt">${colorsArr.length} Colours</span>
+                        </div>
+                        <span class="card-size-summary">${product.sizes.join(' ')}</span>
+                    </div>
+
+                    <div class="card-specs-mini">
+                        ${product.weight ? `<span><i class="fa-solid fa-weight-hanging"></i> ${product.weight}</span>` : ''}
+                        ${product.dimensions ? `<span><i class="fa-solid fa-ruler-combined"></i> ${product.dimensions}</span>` : ''}
                     </div>
 
                     <div class="card-price-row">
@@ -885,6 +1013,9 @@ function showSearchSuggestions(query) {
 
     const matches = PRODUCTS_DATA.filter(p => 
         p.title.toLowerCase().includes(query) || 
+        (p.sku && p.sku.toLowerCase().includes(query)) ||
+        (p.colors && p.colors.toLowerCase().includes(query)) ||
+        (p.fabric && p.fabric.toLowerCase().includes(query)) ||
         p.category.toLowerCase().includes(query)
     ).slice(0, 5);
 
@@ -949,29 +1080,32 @@ function resetAllFilters() {
 }
 
 // --- CART MANAGEMENT ---
-function addToCart(productId, size = 'M') {
+function addToCart(productId, size = 'M', color = '') {
     const product = PRODUCTS_DATA.find(p => p.id === productId);
     if (!product) return;
 
-    const existingIndex = state.cart.findIndex(item => item.id === productId && item.size === size);
+    const chosenColor = color || (product.colorsList && product.colorsList[0]) || 'Black';
+    const existingIndex = state.cart.findIndex(item => item.id === productId && item.size === size && (item.color || '') === chosenColor);
 
     if (existingIndex > -1) {
         state.cart[existingIndex].quantity += 1;
     } else {
         state.cart.push({
             id: product.id,
+            sku: product.sku || '',
             title: product.title,
             price: product.price,
             mrp: product.mrp,
             image: product.primaryImage,
             size: size,
+            color: chosenColor,
             quantity: 1
         });
     }
 
     saveCart();
     updateCartUI();
-    showToast(`Added to Bag: ${product.title.substring(0, 24)}...`, 'success');
+    showToast(`Added to Bag: ${product.title.substring(0, 24)} (${chosenColor}, ${size})`, 'success');
 }
 
 function updateCartQuantity(index, delta) {
@@ -1019,7 +1153,7 @@ function updateCartUI() {
             <div class="empty-drawer">
                 <i class="fa-solid fa-bag-shopping"></i>
                 <h4>Your Bag is Empty!</h4>
-                <p>Explore our trending Kurtis, Co-ords & Men's styles or check our Amazon / Flipkart store.</p>
+                <p>Explore our Men's Fleece, Taiwan 4-Way Lycra Lowers, Cargo Track Pants &amp; Sports Shorts.</p>
                 <button class="btn btn-primary" onclick="toggleCartDrawer(false); filterByCategory('all')">
                     Start Shopping
                 </button>
@@ -1039,7 +1173,7 @@ function updateCartUI() {
             <img src="${item.image}" alt="${item.title}" class="cart-item-img">
             <div class="cart-item-info">
                 <h4 class="cart-item-title">${item.title}</h4>
-                <div class="cart-item-meta">Size: <strong>${item.size}</strong> &bull; Sold by Ruchi Unique</div>
+                <div class="cart-item-meta">Size: <strong>${item.size}</strong>${item.color ? ` &bull; Colour: <strong>${item.color}</strong>` : ''} &bull; RedValley Direct</div>
                 <div class="cart-item-price">
                     <span class="cur">₹${item.price}</span>
                     <span class="orig">₹${item.mrp}</span>
@@ -1220,117 +1354,89 @@ function toggleWishlistDrawer(open) {
     }
 }
 
-// --- SIZE CHART & MEASUREMENT GUIDE DATA ---
+// --- SIZE CHART & MEASUREMENT GUIDE DATA (MEN'S LOWERS & SHORTS) ---
 const SIZE_CHART_DATA = {
-    women: {
+    track: {
         inch: [
-            { size: "XS", bust: "32 in", waist: "26 in", hip: "35 in", length: "42 in" },
-            { size: "S",  bust: "34 in", waist: "28 in", hip: "37 in", length: "43 in" },
-            { size: "M",  bust: "36 in", waist: "30 in", hip: "39 in", length: "44 in" },
-            { size: "L",  bust: "38 in", waist: "32 in", hip: "41 in", length: "44 in" },
-            { size: "XL", bust: "40 in", waist: "34 in", hip: "43 in", length: "45 in" },
-            { size: "XXL",bust: "42 in", waist: "36 in", hip: "45 in", length: "45 in" }
+            { size: "M",   waist: "28 - 30 in", hip: "38 in", thigh: "23 in", length: "39 in" },
+            { size: "L",   waist: "32 - 34 in", hip: "40 in", thigh: "24 in", length: "40 in" },
+            { size: "XL",  waist: "36 - 38 in", hip: "42 in", thigh: "25 in", length: "41 in" },
+            { size: "XXL", waist: "40 - 42 in", hip: "44 in", thigh: "26.5 in", length: "42 in" }
         ],
         cm: [
-            { size: "XS", bust: "81 cm", waist: "66 cm", hip: "89 cm", length: "107 cm" },
-            { size: "S",  bust: "86 cm", waist: "71 cm", hip: "94 cm", length: "109 cm" },
-            { size: "M",  bust: "91 cm", waist: "76 cm", hip: "99 cm", length: "112 cm" },
-            { size: "L",  bust: "96 cm", waist: "81 cm", hip: "104 cm", length: "112 cm" },
-            { size: "XL", bust: "101 cm", waist: "86 cm", hip: "109 cm", length: "114 cm" },
-            { size: "XXL",bust: "107 cm", waist: "91 cm", hip: "114 cm", length: "114 cm" }
+            { size: "M",   waist: "71 - 76 cm", hip: "96.5 cm", thigh: "58.5 cm", length: "99 cm" },
+            { size: "L",   waist: "81 - 86 cm", hip: "101.5 cm", thigh: "61 cm", length: "101.5 cm" },
+            { size: "XL",  waist: "91 - 96 cm", hip: "106.5 cm", thigh: "63.5 cm", length: "104 cm" },
+            { size: "XXL", waist: "101 - 107 cm", hip: "112 cm", thigh: "67 cm", length: "106.5 cm" }
         ]
     },
-    men: {
+    shorts: {
         inch: [
-            { size: "38 (M)", chest: "38 in", shoulder: "17.5 in", length: "29 in", sleeve: "25 in" },
-            { size: "40 (L)", chest: "40 in", shoulder: "18.0 in", length: "29.5 in", sleeve: "25.5 in" },
-            { size: "42 (XL)", chest: "42 in", shoulder: "18.5 in", length: "30 in", sleeve: "26 in" },
-            { size: "44 (XXL)", chest: "44 in", shoulder: "19.0 in", length: "30.5 in", sleeve: "26.5 in" }
+            { size: "M",   waist: "28 - 30 in", hip: "38 in", thigh: "23.5 in", length: "17.5 in" },
+            { size: "L",   waist: "32 - 34 in", hip: "40 in", thigh: "24.5 in", length: "18.5 in" },
+            { size: "XL",  waist: "36 - 38 in", hip: "42 in", thigh: "25.5 in", length: "19.5 in" },
+            { size: "XXL", waist: "40 - 42 in", hip: "44 in", thigh: "27 in", length: "20 in" }
         ],
         cm: [
-            { size: "38 (M)", chest: "96.5 cm", shoulder: "44.5 cm", length: "73.5 cm", sleeve: "63.5 cm" },
-            { size: "40 (L)", chest: "101.5 cm", shoulder: "45.7 cm", length: "75 cm", sleeve: "64.8 cm" },
-            { size: "42 (XL)", chest: "106.5 cm", shoulder: "47 cm", length: "76 cm", sleeve: "66 cm" },
-            { size: "44 (XXL)", chest: "111.8 cm", shoulder: "48.3 cm", length: "77.5 cm", sleeve: "67.3 cm" }
+            { size: "M",   waist: "71 - 76 cm", hip: "96.5 cm", thigh: "59.5 cm", length: "44.5 cm" },
+            { size: "L",   waist: "81 - 86 cm", hip: "101.5 cm", thigh: "62 cm", length: "47 cm" },
+            { size: "XL",  waist: "91 - 96 cm", hip: "106.5 cm", thigh: "65 cm", length: "49.5 cm" },
+            { size: "XXL", waist: "101 - 107 cm", hip: "112 cm", thigh: "68.5 cm", length: "51 cm" }
         ]
     }
 };
 
 let currentSizeUnit = 'inch';
-let currentSizeCategory = 'women';
+let currentSizeCategory = 'track';
 
 function renderSizeTable() {
     const container = document.getElementById('sizeTableContainer');
     if (!container) return;
 
-    const data = SIZE_CHART_DATA[currentSizeCategory][currentSizeUnit];
-    if (currentSizeCategory === 'women') {
-        container.innerHTML = `
-            <table class="size-table">
-                <thead>
+    const catKey = SIZE_CHART_DATA[currentSizeCategory] ? currentSizeCategory : 'track';
+    const data = SIZE_CHART_DATA[catKey][currentSizeUnit];
+    const lenLabel = catKey === 'shorts' ? 'Shorts Outseam' : 'Full Length';
+
+    container.innerHTML = `
+        <table class="size-table">
+            <thead>
+                <tr>
+                    <th>Size</th>
+                    <th>Waist Fit</th>
+                    <th>Hip</th>
+                    <th>Thigh</th>
+                    <th>${lenLabel}</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${data.map(row => `
                     <tr>
-                        <th>Brand Size</th>
-                        <th>Bust</th>
-                        <th>To Fit Waist</th>
-                        <th>Hip</th>
-                        <th>Garment Length</th>
+                        <td class="size-badge-td">${row.size}</td>
+                        <td>${row.waist}</td>
+                        <td>${row.hip}</td>
+                        <td>${row.thigh}</td>
+                        <td>${row.length}</td>
                     </tr>
-                </thead>
-                <tbody>
-                    ${data.map(row => `
-                        <tr>
-                            <td class="size-badge-td">${row.size}</td>
-                            <td>${row.bust}</td>
-                            <td>${row.waist}</td>
-                            <td>${row.hip}</td>
-                            <td>${row.length}</td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
-    } else {
-        container.innerHTML = `
-            <table class="size-table">
-                <thead>
-                    <tr>
-                        <th>Brand Size</th>
-                        <th>Chest</th>
-                        <th>Shoulder Width</th>
-                        <th>Shirt Length</th>
-                        <th>Sleeve Length</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${data.map(row => `
-                        <tr>
-                            <td class="size-badge-td">${row.size}</td>
-                            <td>${row.chest}</td>
-                            <td>${row.shoulder}</td>
-                            <td>${row.length}</td>
-                            <td>${row.sleeve}</td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
-    }
+                `).join('')}
+            </tbody>
+        </table>
+    `;
 }
 
-function openSizeChartModal(category = 'women') {
-    currentSizeCategory = category;
+function openSizeChartModal(category = 'track') {
+    currentSizeCategory = (category === 'shorts') ? 'shorts' : 'track';
     
     const sizeChartModal = document.getElementById('sizeChartModal');
-    const tabWomen = document.getElementById('sizeTabWomen');
-    const tabMen = document.getElementById('sizeTabMen');
+    const tabTrack = document.getElementById('sizeTabTrack');
+    const tabShorts = document.getElementById('sizeTabShorts');
 
-    if (tabWomen && tabMen) {
-        if (category === 'men') {
-            tabWomen.classList.remove('active');
-            tabMen.classList.add('active');
+    if (tabTrack && tabShorts) {
+        if (currentSizeCategory === 'shorts') {
+            tabTrack.classList.remove('active');
+            tabShorts.classList.add('active');
         } else {
-            tabWomen.classList.add('active');
-            tabMen.classList.remove('active');
+            tabTrack.classList.add('active');
+            tabShorts.classList.remove('active');
         }
     }
 
@@ -1363,12 +1469,12 @@ function switchSizeUnit(unit) {
 }
 
 function switchSizeCategory(category) {
-    currentSizeCategory = category;
+    currentSizeCategory = (category === 'shorts') ? 'shorts' : 'track';
     document.querySelectorAll('.size-tab').forEach(b => b.classList.remove('active'));
-    if (category === 'men') {
-        document.getElementById('sizeTabMen')?.classList.add('active');
+    if (currentSizeCategory === 'shorts') {
+        document.getElementById('sizeTabShorts')?.classList.add('active');
     } else {
-        document.getElementById('sizeTabWomen')?.classList.add('active');
+        document.getElementById('sizeTabTrack')?.classList.add('active');
     }
     renderSizeTable();
 }
@@ -1461,18 +1567,32 @@ function checkCheckoutPincode(pin) {
 
 // --- QUICK VIEW / PRODUCT DETAILS MODAL ---
 let selectedModalSize = 'M';
+let selectedModalColor = 'Black';
+
+function selectColor(el, color) {
+    document.querySelectorAll('.color-variant-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedModalColor = color;
+    const lbl = document.getElementById('modalSelectedColorLabel');
+    if (lbl) lbl.textContent = color;
+}
 
 function openProductModal(productId) {
     const product = PRODUCTS_DATA.find(p => p.id === productId);
     if (!product) return;
 
-    selectedModalSize = product.sizes[0];
+    const colorsArr = Array.isArray(product.colorsList) && product.colorsList.length > 0
+        ? product.colorsList
+        : (product.colors ? product.colors.split(',').map(c => c.trim()).filter(Boolean) : ['Black', 'Blue']);
+
+    selectedModalSize = product.sizes[0] || 'M';
+    selectedModalColor = colorsArr[0] || 'Black';
+
     const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
     const savedPincode = localStorage.getItem('rv_user_pincode') || '';
 
-    // Realistic live viewer number (14 - 32)
     const viewersCount = 14 + (product.id * 3) % 19;
-    const stockLeft = (product.id % 3) + 2; // 2, 3, or 4 left
+    const stockLeft = (product.id % 3) + 2;
     const directOfferPrice = Math.round(product.price * 0.8); // with REDVALLEY20
 
     modalProductContent.innerHTML = `
@@ -1487,17 +1607,19 @@ function openProductModal(productId) {
 
         <!-- Product Details Column -->
         <div class="modal-info-col">
-            <!-- Scarcity Badge & Viewer Ticker -->
             <div class="viewers-ticker">
                 <i class="fa-solid fa-eye pulse-eye"></i>
-                <span><strong>${viewersCount} shoppers</strong> are looking at this style right now</span>
+                <span><strong>${viewersCount} shoppers</strong> are viewing this style right now</span>
             </div>
 
             <div class="urgency-badge">
-                <i class="fa-solid fa-fire text-rose"></i> High Demand: Only <strong>${stockLeft} items</strong> left in stock!
+                <i class="fa-solid fa-fire text-rose"></i> Ready Stock Dispatch: <strong>${stockLeft} lots</strong> left at factory rate!
             </div>
 
-            <span class="modal-brand">${product.brand} Official</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span class="modal-brand" style="margin-bottom:0;">${product.brand} Menswear</span>
+                ${product.sku ? `<span style="background:#f1f5f9; color:#334155; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:4px; border:1px solid #cbd5e1;">SKU: ${product.sku}</span>` : ''}
+            </div>
             <h2 class="modal-title">${product.title}</h2>
             
             <div class="modal-rating-row">
@@ -1505,7 +1627,7 @@ function openProductModal(productId) {
                     <i class="fa-solid fa-star"></i>
                     <span>${product.rating}</span>
                 </div>
-                <span style="font-size:0.85rem; color:#666;">${product.reviews} Verified Customer Ratings</span>
+                <span style="font-size:0.85rem; color:#666;">${product.reviews} Verified Ratings</span>
             </div>
 
             <!-- Price Container -->
@@ -1515,7 +1637,7 @@ function openProductModal(productId) {
                     <span class="modal-orig-price">₹${product.mrp}</span>
                     <span class="discount-tag" style="font-size:1rem;">${discount}% OFF</span>
                 </div>
-                <p class="modal-tax-tag"><i class="fa-solid fa-check"></i> Inclusive of all taxes &bull; 7-day hassle-free return guarantee</p>
+                <p class="modal-tax-tag"><i class="fa-solid fa-check"></i> Inclusive of all taxes &bull; 7-day easy size/colour exchange</p>
             </div>
 
             <!-- Price Comparison / Website Privilege Offer -->
@@ -1527,18 +1649,53 @@ function openProductModal(productId) {
                 <span class="compare-badge">Extra 20% OFF</span>
             </div>
 
+            <!-- Colour Variant Selector -->
+            <div class="modal-size-block" style="margin-bottom:14px;">
+                <div class="size-header">
+                    <span>Select Colour Variant: <strong id="modalSelectedColorLabel" style="color:var(--primary);">${selectedModalColor}</strong></span>
+                </div>
+                <div class="modal-color-pills">
+                    ${colorsArr.map((col, idx) => `
+                        <button type="button" class="color-variant-btn ${idx === 0 ? 'active' : ''}" onclick="selectColor(this, '${col.replace(/'/g, "\\'")}')">
+                            <span class="color-swatch-dot" style="${getColorSwatchStyle(col)}"></span>
+                            <span>${col}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+
             <!-- Size Selector with Size Chart Trigger -->
             <div class="modal-size-block">
                 <div class="size-header">
                     <span>Select Size:</span>
-                    <button type="button" class="btn" style="padding: 2px 8px; font-size: 0.78rem; font-weight:700; color:var(--primary); background:#fff0f3; border-radius:4px;" onclick="openSizeChartModal('${product.category === 'men' ? 'men' : 'women'}')">
-                        <i class="fa-solid fa-ruler-combined"></i> 📐 Size Chart Guide
+                    <button type="button" class="btn" style="padding: 2px 8px; font-size: 0.78rem; font-weight:700; color:var(--primary); background:#fff0f3; border-radius:4px;" onclick="openSizeChartModal('${product.category === 'shorts' ? 'shorts' : 'track'}')">
+                        <i class="fa-solid fa-ruler-combined"></i> 📐 Men's Size Chart
                     </button>
                 </div>
                 <div class="size-pills">
                     ${product.sizes.map((s, idx) => `
-                        <button class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>
+                        <button type="button" class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>
                     `).join('')}
+                </div>
+            </div>
+
+            <!-- Product Specifications Grid (Material, Weight, Packing Dimension, SKU) -->
+            <div class="modal-specs-grid">
+                <div class="spec-cell">
+                    <span class="spec-label">Material / Fabric</span>
+                    <strong class="spec-val">${product.fabric || 'Premium Blend'}</strong>
+                </div>
+                <div class="spec-cell">
+                    <span class="spec-label">SKU Code</span>
+                    <strong class="spec-val">${product.sku || ('RV-' + product.id)}</strong>
+                </div>
+                <div class="spec-cell">
+                    <span class="spec-label">Product Weight</span>
+                    <strong class="spec-val">${product.weight || 'Standard'}</strong>
+                </div>
+                <div class="spec-cell">
+                    <span class="spec-label">Packing Dimension</span>
+                    <strong class="spec-val">${product.dimensions || 'Standard Pack'}</strong>
                 </div>
             </div>
 
@@ -1548,7 +1705,7 @@ function openProductModal(productId) {
                     <i class="fa-solid fa-truck-fast text-rose"></i> Check Express Delivery & COD at Your Pincode:
                 </label>
                 <div class="pincode-form">
-                    <input type="text" id="modalPincodeInput" placeholder="Enter 6-digit Pincode (e.g. 110001)" maxlength="6" value="${savedPincode}">
+                    <input type="text" id="modalPincodeInput" placeholder="Enter 6-digit Pincode (e.g. 226028)" maxlength="6" value="${savedPincode}">
                     <button class="pincode-btn" onclick="checkDeliveryPincode()">Check</button>
                 </div>
                 <div class="pincode-status" id="pincodeStatus">
@@ -1556,15 +1713,13 @@ function openProductModal(productId) {
                 </div>
             </div>
 
-            <!-- Fabric & Specifications -->
-            <div style="font-size:0.85rem; color:#4a5061; margin-bottom: 20px; line-height: 1.5;">
-                <p style="margin-bottom:6px;"><strong>Fabric & Specifications:</strong> ${product.fabric}</p>
+            <div style="font-size:0.84rem; color:#4a5061; margin-bottom: 18px; line-height: 1.5;">
                 <p>${product.desc}</p>
             </div>
 
             <!-- Direct Order & WhatsApp Actions -->
             <div class="modal-cta-group">
-                <button class="btn btn-primary btn-block btn-lg" onclick="openEnquiryModal(${product.id}, selectedModalSize); closeProductModal();">
+                <button class="btn btn-primary btn-block btn-lg" onclick="openEnquiryModal(${product.id}, selectedModalSize, selectedModalColor); closeProductModal();">
                     <i class="fa-solid fa-bolt"></i> Order Now (Enquiry Form)
                 </button>
 
@@ -1572,7 +1727,7 @@ function openProductModal(productId) {
                     <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp (Instant Chat)
                 </button>
 
-                <button class="btn btn-secondary btn-block" onclick="addToCart(${product.id}, selectedModalSize); closeProductModal(); toggleCartDrawer(true);" style="margin-top:6px;">
+                <button class="btn btn-secondary btn-block" onclick="addToCart(${product.id}, selectedModalSize, selectedModalColor); closeProductModal(); toggleCartDrawer(true);" style="margin-top:6px;">
                     <i class="fa-solid fa-bag-shopping"></i> Add to Bag (Cart)
                 </button>
 
@@ -1599,7 +1754,7 @@ function openProductModal(productId) {
 // --- ORDER NOW / ENQUIRY MODAL LOGIC ---
 let activeEnquiryProduct = null;
 
-function openEnquiryModal(productId, defaultSize = null) {
+function openEnquiryModal(productId, defaultSize = null, defaultColor = null) {
     const product = PRODUCTS_DATA.find(p => p.id === productId);
     if (!product) return;
 
@@ -1610,16 +1765,14 @@ function openEnquiryModal(productId, defaultSize = null) {
 
     if (!modal) return;
 
-    // Reset view states
     if (form) form.style.display = 'block';
     if (successBox) successBox.style.display = 'none';
 
-    // Populate product summary
     const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
     const imgEl = document.getElementById('enqImg');
     if (imgEl) imgEl.src = product.primaryImage;
     const titleEl = document.getElementById('enqTitle');
-    if (titleEl) titleEl.textContent = product.title;
+    if (titleEl) titleEl.textContent = `${product.title}${product.sku ? ' (' + product.sku + ')' : ''}`;
     const priceEl = document.getElementById('enqPrice');
     if (priceEl) priceEl.textContent = `₹${product.price}`;
     const mrpEl = document.getElementById('enqMrp');
@@ -1627,13 +1780,12 @@ function openEnquiryModal(productId, defaultSize = null) {
     const discEl = document.getElementById('enqDiscount');
     if (discEl) discEl.textContent = `${discount}% OFF`;
 
-    // Hidden inputs
     const hiddenId = document.getElementById('enqProductId');
     if (hiddenId) hiddenId.value = product.id;
     const hiddenPrice = document.getElementById('enqProductPrice');
     if (hiddenPrice) hiddenPrice.value = product.price;
     const hiddenTitle = document.getElementById('enqProductTitle');
-    if (hiddenTitle) hiddenTitle.value = product.title;
+    if (hiddenTitle) hiddenTitle.value = product.title + (product.sku ? ` [SKU: ${product.sku}]` : '');
     const hiddenImg = document.getElementById('enqProductImage');
     if (hiddenImg) hiddenImg.value = product.primaryImage;
 
@@ -1645,7 +1797,17 @@ function openEnquiryModal(productId, defaultSize = null) {
         ).join('');
     }
 
-    // Prefill user details if logged in
+    // Populate Colour Variants
+    const colorSelect = document.getElementById('enqColor');
+    const colorsArr = Array.isArray(product.colorsList) && product.colorsList.length > 0
+        ? product.colorsList
+        : (product.colors ? product.colors.split(',').map(c => c.trim()).filter(Boolean) : ['Black', 'Blue']);
+    if (colorSelect) {
+        colorSelect.innerHTML = colorsArr.map((c, idx) =>
+            `<option value="${c}" ${(defaultColor === c || (!defaultColor && idx === 0)) ? 'selected' : ''}>${c}</option>`
+        ).join('');
+    }
+
     if (state.currentUser) {
         if (state.currentUser.name && document.getElementById('enqCustomerName')) {
             document.getElementById('enqCustomerName').value = state.currentUser.name;
@@ -1655,7 +1817,6 @@ function openEnquiryModal(productId, defaultSize = null) {
         }
     }
 
-    // Default quantity
     const qtyEl = document.getElementById('enqQuantity');
     if (qtyEl) qtyEl.value = 1;
     updateEnqTotal();
@@ -1686,9 +1847,12 @@ async function handleEnquirySubmit(e) {
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Order...';
     }
 
+    const selectedColor = document.getElementById('enqColor')?.value || 'Black';
+    const userNote = document.getElementById('enqNotes').value.trim();
+
     const payload = {
         product_id: parseInt(document.getElementById('enqProductId').value, 10) || null,
-        product_name: document.getElementById('enqProductTitle').value,
+        product_name: `${document.getElementById('enqProductTitle').value} - Colour: ${selectedColor}`,
         product_image: document.getElementById('enqProductImage').value,
         price: parseFloat(document.getElementById('enqProductPrice').value) || 0,
         name: document.getElementById('enqCustomerName').value.trim(),
@@ -1698,7 +1862,7 @@ async function handleEnquirySubmit(e) {
         city: document.getElementById('enqCity').value.trim(),
         address: document.getElementById('enqAddress').value.trim(),
         contact_preference: document.querySelector('input[name="enqContactPref"]:checked')?.value || 'WhatsApp',
-        notes: document.getElementById('enqNotes').value.trim(),
+        notes: `Requested Colour: ${selectedColor}${userNote ? ' | ' + userNote : ''}`,
         source: 'Website Order Now'
     };
 
@@ -1713,7 +1877,6 @@ async function handleEnquirySubmit(e) {
         if (data.success) {
             showToast('Order enquiry placed successfully! 🎉', 'success');
 
-            // Switch to success view
             document.getElementById('enquiryForm').style.display = 'none';
             const successBox = document.getElementById('enquirySuccessBox');
             if (successBox) successBox.style.display = 'block';
@@ -1727,12 +1890,12 @@ async function handleEnquirySubmit(e) {
             const phoneEl = document.getElementById('successPhone');
             if (phoneEl) phoneEl.textContent = payload.phone;
 
-            // Generate WhatsApp link for immediate confirmation
             const waMsg = `*ORDER ENQUIRY CONFIRMATION #${data.enquiry_number || ''}* 🛍️\n\n` +
                 `Hello RedValley Fashion! I have submitted an order enquiry on your website:\n` +
                 `• *Name:* ${payload.name}\n` +
                 `• *Phone:* ${payload.phone}\n` +
-                `• *Product:* ${payload.product_name} (Size: ${payload.size}, Qty: ${payload.quantity})\n` +
+                `• *Product:* ${payload.product_name}\n` +
+                `• *Size:* ${payload.size} | *Colour:* ${selectedColor} | *Qty:* ${payload.quantity}\n` +
                 `• *Estimated Total:* ₹${payload.price * payload.quantity}\n` +
                 `• *Delivery Address:* ${payload.address ? payload.address + ', ' : ''}${payload.city}\n\n` +
                 `Please confirm and dispatch my order!`;
@@ -1758,6 +1921,7 @@ async function handleEnquirySubmit(e) {
 function orderCurrentProductViaWhatsApp() {
     if (!activeEnquiryProduct) return;
     const size = document.getElementById('enqSize')?.value || selectedModalSize || 'M';
+    const color = document.getElementById('enqColor')?.value || selectedModalColor || 'Black';
     const qty = parseInt(document.getElementById('enqQuantity')?.value || 1, 10);
     const name = document.getElementById('enqCustomerName')?.value.trim() || '';
     const city = document.getElementById('enqCity')?.value.trim() || '';
@@ -1766,10 +1930,11 @@ function orderCurrentProductViaWhatsApp() {
     let msg = `*NEW WHATSAPP ORDER - REDVALLEY FASHION* 🛍️\n\n` +
         `Hello! I want to order this product directly:\n` +
         `• *Product:* ${activeEnquiryProduct.title}\n` +
-        `• *Product ID:* #${activeEnquiryProduct.id}\n` +
+        `• *SKU:* ${activeEnquiryProduct.sku || ('#' + activeEnquiryProduct.id)}\n` +
+        `• *Selected Colour:* ${color}\n` +
         `• *Selected Size:* ${size}\n` +
         `• *Quantity:* ${qty}\n` +
-        `• *Price:* ₹${activeEnquiryProduct.price} (Special Coupon Price: ₹${directPrice})\n` +
+        `• *Price:* ₹${activeEnquiryProduct.price} (Coupon Price: ₹${directPrice})\n` +
         `• *Total:* ₹${directPrice * qty}\n`;
 
     if (name) msg += `• *Customer Name:* ${name}\n`;
@@ -1798,12 +1963,14 @@ function orderProductViaWhatsApp(productId) {
     const product = PRODUCTS_DATA.find(p => p.id === productId);
     if (!product) return;
 
+    const defaultColor = (product.colorsList && product.colorsList[0]) || selectedModalColor || 'Black';
     const directPrice = Math.round(product.price * 0.8); // with REDVALLEY20
     const msg = `*NEW ORDER INQUIRY - REDVALLEY FASHION* 🛍️\n\n` +
         `Hello! I want to order this product directly:\n` +
         `• *Product:* ${product.title}\n` +
-        `• *Product ID:* #${product.id}\n` +
-        `• *Selected Size:* ${selectedModalSize}\n` +
+        `• *SKU:* ${product.sku || ('#' + product.id)}\n` +
+        `• *Selected Size:* ${selectedModalSize} | *Colour:* ${defaultColor}\n` +
+        `• *Available Colours:* ${product.colors || defaultColor}\n` +
         `• *Website Sale Price:* ₹${product.price} (MRP: ₹${product.mrp})\n` +
         `• *Special Coupon Price:* ₹${directPrice} (with 20% OFF)\n` +
         `• *Payment Preference:* Cash on Delivery (COD) / Instant UPI\n\n` +
@@ -1837,7 +2004,7 @@ function handleWhatsAppCheckout() {
     const finalAmount = Math.max(0, saleTotal - couponDiscount);
 
     let itemsText = state.cart.map((item, idx) => 
-        `  ${idx + 1}. ${item.title}\n     (Size: ${item.size}, Qty: ${item.quantity}) - ₹${item.price * item.quantity}`
+        `  ${idx + 1}. ${item.title}${item.sku ? ' [' + item.sku + ']' : ''}\n     (Size: ${item.size}${item.color ? ', Colour: ' + item.color : ''}, Qty: ${item.quantity}) - ₹${item.price * item.quantity}`
     ).join('\n');
 
     let msg = `*INSTANT 1-CLICK ORDER - REDVALLEY FASHION* 🛍️\n\n` +
@@ -1882,19 +2049,6 @@ function selectSize(el, size) {
     document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
     selectedModalSize = size;
-}
-
-function checkDeliveryPincode() {
-    const input = document.getElementById('modalPincodeInput');
-    const status = document.getElementById('pincodeStatus');
-    if (!input || !status) return;
-
-    const pin = input.value.trim();
-    if (pin.length === 6 && /^\d+$/.test(pin)) {
-        status.innerHTML = `<span class="text-green"><i class="fa-solid fa-circle-check"></i> Delivery Available in 3-4 Business Days! COD Available for pin <strong>${pin}</strong>.</span>`;
-    } else {
-        status.innerHTML = `<span class="text-rose"><i class="fa-solid fa-triangle-exclamation"></i> Please enter a valid 6-digit Indian pincode.</span>`;
-    }
 }
 
 function closeProductModal() {
@@ -2482,33 +2636,35 @@ function renderOrders() {
 function seedSampleOrders() {
     const sampleOrder = {
         id: "RVF-928410",
-        date: "23 Nov 2026, 04:30 PM",
+        date: "04 Dec 2026, 02:30 PM",
         items: [
             {
                 id: 1,
-                title: "Maroon Embroidered Anarkali Kurti & Pant Set with Dupatta",
-                price: 899,
-                mrp: 2499,
-                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-                size: "M",
+                title: "RedValley Fleece Track Pant (RVTPH103F)",
+                price: 595,
+                mrp: 1195,
+                image: "images/products/rvtph103f.jpg",
+                size: "L",
+                color: "Black",
                 quantity: 1
             },
             {
-                id: 4,
-                title: "Men's Classic Slim-Fit Mandarin Collar Pure Linen Shirt",
-                price: 649,
-                mrp: 1499,
-                image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
-                size: "40 (L)",
+                id: 8,
+                title: "RedValley P.C Double Strip Shorts for Men (RVSH104)",
+                price: 275,
+                mrp: 745,
+                image: "images/products/rvsh104.jpg",
+                size: "XL",
+                color: "Blue",
                 quantity: 1
             }
         ],
-        total: 1548,
-        originalTotal: 3998,
+        total: 870,
+        originalTotal: 1940,
         paymentMethod: "Cash on Delivery (COD)",
-        customerName: state.currentUser ? state.currentUser.name : "Priya Sharma",
+        customerName: state.currentUser ? state.currentUser.name : "Rohit Sharma",
         phone: state.currentUser ? state.currentUser.phone : "9876543210",
-        shippingAddress: "Flat 402, Green Valley Apts, New Delhi - 110001",
+        shippingAddress: "Plot 14, Shagun Vihar Colony, Lucknow - 226028",
         status: "Dispatched (In Transit)",
         stepIndex: 2
     };

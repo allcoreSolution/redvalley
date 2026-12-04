@@ -35,7 +35,8 @@ if ($method === 'GET') {
         $stmt->execute([':id' => $id]);
         $product = $stmt->fetch();
         if ($product) {
-            $product['sizes'] = array_map('trim', explode(',', $product['sizes']));
+            $product['sizes'] = array_map('trim', explode(',', $product['sizes'] ?? 'M, L, XL'));
+            $product['colors_list'] = array_filter(array_map('trim', explode(',', $product['colors'] ?? 'Black, Blue')));
             jsonResponse(true, ['product' => $product]);
         } else {
             jsonResponse(false, [], 'Product not found.', 404);
@@ -49,7 +50,7 @@ if ($method === 'GET') {
         if ($category === 'bestseller') {
             $query .= " AND (badge = 'bestseller' OR rating >= 4.8)";
         } elseif ($category === 'flash') {
-            $query .= " AND price <= 699";
+            $query .= " AND price <= 350";
         } elseif ($category === 'amazon') {
             $query .= " AND (badge = 'amazon' OR marketplace_choice LIKE '%Amazon%')";
         } elseif ($category === 'flipkart') {
@@ -61,7 +62,7 @@ if ($method === 'GET') {
     }
 
     if ($search) {
-        $query .= " AND (title LIKE :search OR fabric LIKE :search OR description LIKE :search)";
+        $query .= " AND (title LIKE :search OR sku LIKE :search OR colors LIKE :search OR fabric LIKE :search OR description LIKE :search)";
         $params[':search'] = '%' . $search . '%';
     }
 
@@ -71,27 +72,57 @@ if ($method === 'GET') {
     $products = $stmt->fetchAll();
 
     foreach ($products as &$p) {
-        $p['sizes'] = array_map('trim', explode(',', $p['sizes']));
+        $p['sizes'] = array_map('trim', explode(',', $p['sizes'] ?? 'M, L, XL'));
+        $p['colors_list'] = array_filter(array_map('trim', explode(',', $p['colors'] ?? 'Black, Blue')));
     }
 
     jsonResponse(true, ['products' => $products, 'total' => count($products)]);
 }
 
-// POST: Add new product (Admin Only)
+// POST: Upload photo OR Add new product (Admin Only)
 elseif ($method === 'POST') {
     checkAdminAuth();
+
+    // Support multipart image upload for real product shoots
+    if (isset($_POST['action']) && $_POST['action'] === 'upload_image') {
+        if (empty($_FILES['image_file']['name']) || $_FILES['image_file']['error'] !== UPLOAD_ERR_OK) {
+            jsonResponse(false, [], 'Please select a valid image file to upload.', 400);
+        }
+        $fileTmp = $_FILES['image_file']['tmp_name'];
+        $baseName = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', basename($_FILES['image_file']['name']));
+        $ext = strtolower(pathinfo($baseName, PATHINFO_EXTENSION));
+        $allowed = ['png', 'jpg', 'jpeg', 'webp'];
+        if (!in_array($ext, $allowed)) {
+            jsonResponse(false, [], 'Only JPG, PNG, and WEBP images are supported.', 400);
+        }
+        $uploadDir = __DIR__ . '/../uploads/products/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+        $destName = 'prod_' . time() . '_' . mt_rand(100, 999) . '.' . $ext;
+        if (move_uploaded_file($fileTmp, $uploadDir . $destName)) {
+            jsonResponse(true, ['image_url' => 'uploads/products/' . $destName], 'Product image uploaded successfully!');
+        } else {
+            jsonResponse(false, [], 'Failed to save uploaded image on server.', 500);
+        }
+    }
+
     $data = json_decode(file_get_contents('php://input'), true) ?? $_POST;
 
     $title = trim($data['title'] ?? '');
-    $category = trim($data['category'] ?? 'ethnic');
+    $sku = trim($data['sku'] ?? '');
+    $category = trim($data['category'] ?? 'track-pants');
     $price = floatval($data['price'] ?? 0);
     $cost_price = floatval($data['cost_price'] ?? 0);
     $mrp = floatval($data['mrp'] ?? 0);
     $vendor_id = isset($data['vendor_id']) && intval($data['vendor_id']) > 0 ? intval($data['vendor_id']) : null;
     $primary_image = trim($data['primary_image'] ?? '');
-    $secondary_image = trim($data['secondary_image'] ?? $primary_image);
-    $sizes = trim($data['sizes'] ?? 'S, M, L, XL');
+    $secondary_image = trim($data['secondary_image'] ?? '') ?: $primary_image;
+    $sizes = trim($data['sizes'] ?? 'M, L, XL, XXL');
+    $colors = trim($data['colors'] ?? 'Black, Blue');
     $fabric = trim($data['fabric'] ?? '');
+    $weight = trim($data['weight'] ?? '');
+    $dimensions = trim($data['dimensions'] ?? '');
     $description = trim($data['description'] ?? '');
     $stock_count = intval($data['stock_count'] ?? 50);
     $badge = trim($data['badge'] ?? 'bestseller');
@@ -104,12 +135,13 @@ elseif ($method === 'POST') {
     }
 
     $stmt = $db->prepare("INSERT INTO products 
-        (title, brand, category, price, cost_price, mrp, vendor_id, primary_image, secondary_image, sizes, fabric, description, stock_count, badge, badge_text, amazon_link, flipkart_link)
+        (title, brand, sku, category, price, cost_price, mrp, vendor_id, primary_image, secondary_image, sizes, colors, fabric, weight, dimensions, description, stock_count, badge, badge_text, amazon_link, flipkart_link)
         VALUES 
-        (:title, 'RedValley', :category, :price, :cost_price, :mrp, :vendor_id, :primary_image, :secondary_image, :sizes, :fabric, :description, :stock_count, :badge, :badge_text, :amazon_link, :flipkart_link)");
+        (:title, 'RedValley', :sku, :category, :price, :cost_price, :mrp, :vendor_id, :primary_image, :secondary_image, :sizes, :colors, :fabric, :weight, :dimensions, :description, :stock_count, :badge, :badge_text, :amazon_link, :flipkart_link)");
 
     $stmt->execute([
         ':title' => $title,
+        ':sku' => $sku,
         ':category' => $category,
         ':price' => $price,
         ':cost_price' => $cost_price,
@@ -118,7 +150,10 @@ elseif ($method === 'POST') {
         ':primary_image' => $primary_image,
         ':secondary_image' => $secondary_image,
         ':sizes' => $sizes,
+        ':colors' => $colors,
         ':fabric' => $fabric,
+        ':weight' => $weight,
+        ':dimensions' => $dimensions,
         ':description' => $description,
         ':stock_count' => $stock_count,
         ':badge' => $badge,
@@ -141,7 +176,7 @@ elseif ($method === 'PUT') {
         jsonResponse(false, [], 'Valid product ID is required.', 400);
     }
 
-    $fields = ['title', 'category', 'price', 'cost_price', 'mrp', 'vendor_id', 'stock_count', 'fabric', 'description', 'primary_image', 'secondary_image', 'sizes', 'badge', 'badge_text', 'is_active'];
+    $fields = ['title', 'sku', 'category', 'price', 'cost_price', 'mrp', 'vendor_id', 'stock_count', 'fabric', 'weight', 'dimensions', 'colors', 'description', 'primary_image', 'secondary_image', 'sizes', 'badge', 'badge_text', 'is_active'];
     $updates = [];
     $params = [':id' => $id];
 

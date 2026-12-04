@@ -34,12 +34,12 @@ if ($method === 'GET') {
         // If table is empty, auto-seed default collections so they always show up
         if (empty($collections)) {
             $db->exec("INSERT INTO `footer_collections` (`id`, `title`, `category_slug`, `link_url`, `sort_order`, `is_active`) VALUES
-            (1, 'Kurtis & Suit Sets', 'ethnic', '#products-section', 1, 1),
-            (2, 'Western Maxi Dresses', 'western', '#products-section', 2, 1),
-            (3, 'Satin Co-ord Sets', 'coord', '#products-section', 3, 1),
-            (4, 'Men\'s Casual Shirts', 'men', '#products-section', 4, 1),
-            (5, 'Designer Georgette Sarees', 'saree', '#products-section', 5, 1),
-            (6, 'Flash Deals Under ₹699', 'flash', '#products-section', 6, 1)");
+            (1, '370 GSM Fleece Track Pants', 'track-pants', '#products-section', 1, 1),
+            (2, 'Taiwan 4-Way Lycra Lowers', 'lycra-lowers', '#products-section', 2, 1),
+            (3, 'P.C Cotton Cargo Lowers', 'cargo', '#products-section', 3, 1),
+            (4, 'N.S Sports & Double-Strip Shorts', 'shorts', '#products-section', 4, 1),
+            (5, 'Printed Men\'s Summer Shorts', 'shorts', '#products-section', 5, 1),
+            (6, 'Factory Deals Under ₹350', 'flash', '#products-section', 6, 1)");
 
             $stmt = $db->query($sql);
             $collections = $stmt->fetchAll();

@@ -18,6 +18,16 @@ function escapeHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
+function resolveAdminImg(url) {
+    if (!url || typeof url !== 'string') return '../redvalley_logo.png';
+    const u = url.trim();
+    if (!u) return '../redvalley_logo.png';
+    if (u.startsWith('http://') || u.startsWith('https://') || u.startsWith('data:') || u.startsWith('../')) {
+        return u;
+    }
+    return '../' + u.replace(/^\/+/, '');
+}
+
 let state = {
     stats: {},
     enquiries: [],
@@ -294,7 +304,7 @@ function renderDashboard() {
                 <tr>
                     <td>
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <img src="${p.primary_image}" style="width:30px; height:36px; border-radius:4px; object-fit:cover;">
+                            <img src="${resolveAdminImg(p.primary_image)}" style="width:30px; height:36px; border-radius:4px; object-fit:cover;">
                             <strong style="color:#fff; font-size:0.8rem; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.title}</strong>
                         </div>
                     </td>
@@ -406,7 +416,12 @@ function renderProducts() {
 
     if (state.productSearch) {
         const q = state.productSearch.toLowerCase();
-        list = list.filter(p => p.title.toLowerCase().includes(q) || (p.fabric && p.fabric.toLowerCase().includes(q)));
+        list = list.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            (p.sku && p.sku.toLowerCase().includes(q)) ||
+            (p.colors && p.colors.toLowerCase().includes(q)) ||
+            (p.fabric && p.fabric.toLowerCase().includes(q))
+        );
     }
 
     if (list.length === 0) {
@@ -425,10 +440,19 @@ function renderProducts() {
             <tr>
                 <td>
                     <div style="display:flex; align-items:center; gap:12px;">
-                        <img src="${p.primary_image}" style="width:42px; height:50px; border-radius:6px; object-fit:cover; background:#222;">
+                        <img src="${resolveAdminImg(p.primary_image)}" onerror="this.src='../redvalley_logo.png'" style="width:44px; height:52px; border-radius:6px; object-fit:cover; background:#222;">
                         <div>
-                            <strong style="color:#fff; font-size:0.84rem; display:block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.title}</strong>
-                            <span style="font-size:0.7rem; color:#64748b;">ID: #${p.id} &bull; Sizes: ${p.sizes ? (Array.isArray(p.sizes) ? p.sizes.join(', ') : p.sizes) : ''}</span>
+                            <strong style="color:#fff; font-size:0.84rem; display:block; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.title)}</strong>
+                            <div style="font-size:0.7rem; color:#94a3b8; margin-top:2px;">
+                                ${p.sku ? `<span style="background:rgba(201,24,74,0.18); color:#ff758f; padding:1px 6px; border-radius:4px; font-weight:700; margin-right:5px;">SKU: ${escapeHtml(p.sku)}</span>` : ''}
+                                <span>Sizes: ${p.sizes ? (Array.isArray(p.sizes) ? p.sizes.join(', ') : p.sizes) : ''}</span>
+                            </div>
+                            <div style="font-size:0.69rem; color:#64748b; margin-top:2px;">
+                                ${p.colors ? `Colours: <strong style="color:#cbd5e1;">${escapeHtml(p.colors)}</strong>` : ''}
+                                ${p.fabric ? ` &bull; ${escapeHtml(p.fabric)}` : ''}
+                                ${p.weight ? ` &bull; ${escapeHtml(p.weight)}` : ''}
+                                ${p.dimensions ? ` (${escapeHtml(p.dimensions)})` : ''}
+                            </div>
                         </div>
                     </div>
                 </td>
@@ -1132,7 +1156,7 @@ function renderCategories() {
         <tr>
             <td>
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <img src="${c.image_url}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+                    <img src="${resolveAdminImg(c.image_url)}" onerror="this.src='../redvalley_logo.png'" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
                     <div>
                         <strong style="color:#fff; font-size:0.86rem; display:block;">${c.name}</strong>
                         <span style="font-size:0.7rem; color:#64748b;">ID: #${c.id}</span>
@@ -1313,7 +1337,7 @@ function renderHeroSlides() {
     tbody.innerHTML = state.heroSlides.map(s => `
         <tr>
             <td>
-                <img src="${s.image_url || s.bg_image}" alt="Slide Preview" class="hero-slide-preview-thumb" onerror="this.src='../redvalley_logo.png'">
+                <img src="${resolveAdminImg(s.image_url || s.bg_image)}" alt="Slide Preview" class="hero-slide-preview-thumb" onerror="this.src='../redvalley_logo.png'">
             </td>
             <td>
                 <span class="hero-badge-pill">${s.badge_text || 'Featured'}</span>
@@ -1384,7 +1408,7 @@ function previewSlideImage(url) {
     const img = document.getElementById('slideImagePreview');
     if (box && img) {
         if (url && url.trim().length > 5) {
-            img.src = url.trim();
+            img.src = resolveAdminImg(url.trim());
             box.style.display = 'block';
         } else {
             box.style.display = 'none';
@@ -1584,12 +1608,12 @@ function populateFootColCategoryDropdown() {
         ).join('');
     }
     const fallbacks = [
-        { slug: 'ethnic', name: 'Women Ethnic' },
-        { slug: 'western', name: 'Western Dresses' },
-        { slug: 'coord', name: 'Co-ord Sets' },
-        { slug: 'men', name: 'Men\'s Fashion' },
-        { slug: 'saree', name: 'Festive Sarees' },
-        { slug: 'flash', name: 'Budget Deal Zone' }
+        { slug: 'track-pants', name: 'Fleece & Cotton Lowers' },
+        { slug: 'lycra-lowers', name: 'Lycra & Gym Tracks' },
+        { slug: 'cargo', name: 'Cargo Track Pants' },
+        { slug: 'shorts', name: 'Men\'s Sports Shorts' },
+        { slug: 'flash', name: 'Budget Under ₹350' },
+        { slug: 'bestseller', name: 'Top Bestsellers' }
     ];
     fallbacks.forEach(f => {
         if (!optionsHtml.includes(`value="${f.slug}"`)) {
@@ -1834,9 +1858,13 @@ async function saveEnquiryUpdate(e) {
 
 // Product Modal
 function openAddProductModal() {
-    document.getElementById('productModalTitle').textContent = 'Add New Designer Product';
+    document.getElementById('productModalTitle').textContent = 'Add New Men\'s Product';
     document.getElementById('productIdInput').value = '';
     document.getElementById('productForm').reset();
+    document.getElementById('prodSizes').value = 'M, L, XL, XXL';
+    document.getElementById('prodColors').value = 'Black, Blue';
+    const prev = document.getElementById('prodImagePreview');
+    if (prev) prev.src = '../redvalley_logo.png';
     openAdminModal('productModal');
 }
 
@@ -1844,21 +1872,59 @@ function openEditProductModal(id) {
     const prod = state.products.find(p => p.id === id);
     if (!prod) return;
 
-    document.getElementById('productModalTitle').textContent = 'Edit Product #' + id;
+    document.getElementById('productModalTitle').textContent = 'Edit Product #' + id + (prod.sku ? ` (${prod.sku})` : '');
     document.getElementById('productIdInput').value = prod.id;
-    document.getElementById('prodTitle').value = prod.title;
-    document.getElementById('prodCategory').value = prod.category;
+    document.getElementById('prodTitle').value = prod.title || '';
+    document.getElementById('prodSku').value = prod.sku || '';
+    document.getElementById('prodCategory').value = prod.category || 'track-pants';
     document.getElementById('prodCostPrice').value = prod.cost_price || 0;
-    document.getElementById('prodPrice').value = prod.price;
-    document.getElementById('prodMrp').value = prod.mrp;
+    document.getElementById('prodPrice').value = prod.price || 0;
+    document.getElementById('prodMrp').value = prod.mrp || 0;
     document.getElementById('prodVendor').value = prod.vendor_id || '';
-    document.getElementById('prodStock').value = prod.stock_count;
-    document.getElementById('prodSizes').value = Array.isArray(prod.sizes) ? prod.sizes.join(', ') : prod.sizes;
-    document.getElementById('prodImage').value = prod.primary_image;
+    document.getElementById('prodStock').value = prod.stock_count || 0;
+    document.getElementById('prodSizes').value = Array.isArray(prod.sizes) ? prod.sizes.join(', ') : (prod.sizes || 'M, L, XL');
+    document.getElementById('prodColors').value = prod.colors || 'Black, Blue';
+    document.getElementById('prodImage').value = prod.primary_image || '';
+    document.getElementById('prodSecondaryImage').value = prod.secondary_image || '';
     document.getElementById('prodFabric').value = prod.fabric || '';
+    document.getElementById('prodWeight').value = prod.weight || '';
+    document.getElementById('prodDimensions').value = prod.dimensions || '';
     document.getElementById('prodDesc').value = prod.description || '';
 
+    previewAdminProductImg(prod.primary_image || '');
     openAdminModal('productModal');
+}
+
+function previewAdminProductImg(url) {
+    const prev = document.getElementById('prodImagePreview');
+    if (prev) prev.src = resolveAdminImg(url);
+}
+
+async function uploadProductPhoto(input, targetInputId, previewImgId) {
+    if (!input.files || !input.files[0]) return;
+    const fd = new FormData();
+    fd.append('action', 'upload_image');
+    fd.append('image_file', input.files[0]);
+
+    try {
+        const res = await fetch('../api/products.php', {
+            method: 'POST',
+            body: fd
+        });
+        const data = await res.json();
+        if (data.success && data.image_url) {
+            const targetEl = document.getElementById(targetInputId);
+            if (targetEl) targetEl.value = data.image_url;
+            if (previewImgId) previewAdminProductImg(data.image_url);
+            alert('Product shoot photo uploaded successfully! Click Save Product to publish.');
+        } else {
+            alert(data.message || 'Image upload failed');
+        }
+    } catch (err) {
+        alert('Error uploading photo.');
+    } finally {
+        input.value = '';
+    }
 }
 
 async function saveProduct(e) {
@@ -1866,8 +1932,12 @@ async function saveProduct(e) {
     const id = document.getElementById('productIdInput').value;
     const isEdit = id && parseInt(id) > 0;
 
+    const primaryImg = document.getElementById('prodImage').value.trim();
+    const secondaryImg = (document.getElementById('prodSecondaryImage')?.value.trim()) || primaryImg;
+
     const payload = {
         title: document.getElementById('prodTitle').value.trim(),
+        sku: document.getElementById('prodSku').value.trim(),
         category: document.getElementById('prodCategory').value,
         cost_price: parseFloat(document.getElementById('prodCostPrice').value) || 0,
         price: parseFloat(document.getElementById('prodPrice').value),
@@ -1875,8 +1945,12 @@ async function saveProduct(e) {
         vendor_id: parseInt(document.getElementById('prodVendor').value) || null,
         stock_count: parseInt(document.getElementById('prodStock').value),
         sizes: document.getElementById('prodSizes').value.trim(),
-        primary_image: document.getElementById('prodImage').value.trim(),
+        colors: document.getElementById('prodColors').value.trim(),
+        primary_image: primaryImg,
+        secondary_image: secondaryImg,
         fabric: document.getElementById('prodFabric').value.trim(),
+        weight: document.getElementById('prodWeight').value.trim(),
+        dimensions: document.getElementById('prodDimensions').value.trim(),
         description: document.getElementById('prodDesc').value.trim()
     };
 

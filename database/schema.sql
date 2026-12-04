@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS `products` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `title` VARCHAR(255) NOT NULL,
     `brand` VARCHAR(100) DEFAULT 'RedValley',
+    `sku` VARCHAR(60) DEFAULT NULL,
     `category` VARCHAR(50) NOT NULL,
     `price` DECIMAL(10,2) NOT NULL,
     `cost_price` DECIMAL(10,2) DEFAULT 0.00,
@@ -69,8 +70,11 @@ CREATE TABLE IF NOT EXISTS `products` (
     `flipkart_link` VARCHAR(255) DEFAULT 'https://www.flipkart.com',
     `primary_image` TEXT NOT NULL,
     `secondary_image` TEXT NOT NULL,
-    `sizes` VARCHAR(255) DEFAULT 'S, M, L, XL, XXL',
+    `sizes` VARCHAR(255) DEFAULT 'M, L, XL, XXL',
+    `colors` VARCHAR(255) DEFAULT 'Black, Blue',
     `fabric` TEXT,
+    `weight` VARCHAR(60) DEFAULT NULL,
+    `dimensions` VARCHAR(60) DEFAULT NULL,
     `description` TEXT,
     `stock_count` INT DEFAULT 50,
     `is_active` TINYINT(1) DEFAULT 1,
@@ -186,16 +190,18 @@ INSERT INTO `customers` (`id`, `name`, `phone`, `email`, `city`, `address`, `tot
 (5, 'Amit Singhania', '9414012345', 'amit.singhania@gmail.com', 'Jaipur', 'Plot 55, Malviya Nagar, Jaipur', 1, 649.00, 0.00, 'WhatsApp direct buyer.')
 ON DUPLICATE KEY UPDATE `name`=`name`;
 
--- 4. Core Store Products with Cost Price (Profit Tracking)
-INSERT INTO `products` (`id`, `title`, `brand`, `category`, `price`, `cost_price`, `mrp`, `vendor_id`, `rating`, `reviews`, `badge`, `badge_text`, `primary_image`, `secondary_image`, `sizes`, `fabric`, `description`, `stock_count`) VALUES
-(1, 'Maroon Embroidered Anarkali Kurti & Pant Set with Dupatta', 'RedValley', 'ethnic', 899.00, 420.00, 2499.00, 2, 4.8, 2410, 'bestseller', 'Bestseller', 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80', 'S, M, L, XL, XXL', 'Pure Cotton Blend with Gold Gotta Patti Work', 'Grace any festive celebration with our iconic RedValley Maroon Anarkali. Crafted with soft breathable cotton, delicate zari embroidery on the yoke, and paired with matching straight pants and a flowy chiffon dupatta.', 45),
-(2, 'Floral Printed Tiered Georgette Western Maxi Dress', 'RedValley', 'western', 749.00, 340.00, 1899.00, 4, 4.7, 1850, 'amazon', 'Amazon Prime Pick', 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80', 'XS, S, M, L, XL', 'Premium Poly-Georgette with Soft Crepe Lining', 'Float through brunch dates or evening get-togethers in this lightweight tiered maxi dress. Features a flattering V-neckline, smocked waist for the perfect cinch, and fluttering ruffles.', 32),
-(3, 'Chic Rose Dust Satin 2-Piece Notch Collar Co-ord Set', 'RedValley', 'coord', 999.00, 460.00, 2999.00, 4, 4.9, 940, 'hot', 'Top Trending', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80', 'S, M, L, XL', 'Heavy Korean Glossy Satin Blend', 'Turn heads effortlessly! RedValley signature co-ord set comes with a tailored button-down notch collar blazer shirt and relaxed high-waist straight fit trousers.', 28),
-(4, 'Men\'s Classic Slim-Fit Mandarin Collar Pure Linen Shirt', 'RedValley', 'men', 649.00, 290.00, 1499.00, 2, 4.6, 3120, 'flipkart', 'Flipkart Bestseller', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80', '38 (M), 40 (L), 42 (XL), 44 (XXL)', '100% Breathable Organic Cotton-Linen', 'Elevated casual sophistication. Our classic linen shirt features a stylish mandarin neck, curved hemline, and anti-shrink enzyme wash finish.', 50),
-(5, 'Ruby Red Embroidered Festive Silk Blend Saree with Blouse', 'RedValley', 'saree', 1199.00, 580.00, 3499.00, 1, 4.8, 1420, 'bestseller', 'Festive Hit', 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80', 'Free Size (5.5m + 0.8m Blouse)', 'Soft Kanjeevaram Art Silk with Woven Zari Border', 'A timeless masterpiece designed for weddings and festivities. Rich crimson red base with golden floral zari jaal and a designer heavy pallu.', 19),
-(6, 'Lucknowi Handcrafted Chikankari Straight Cotton Kurti', 'RedValley', 'ethnic', 499.00, 220.00, 1299.00, 3, 4.7, 4890, 'hot', 'Factory Bestseller', 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80', 'S, M, L, XL, XXL, 3XL', '100% Cambric Mulmul Cotton', 'Traditional Lucknowi craftsmanship meets everyday modern comfort. Intricate floral bakhiya and phanda embroidery across front panel.', 64),
-(7, 'Men\'s Royal Festive Jacquard Nehru Jacket & Kurta Set', 'RedValley', 'men', 1249.00, 590.00, 3299.00, 1, 4.8, 820, 'amazon', 'Amazon Choice', 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80', '38, 40, 42, 44', 'Banarasi Silk Blend Jacquard', 'Complete your ethnic dapper look for weddings, Diwali, and poojas. Includes a structured textured Nehru Modi jacket, straight knee-length kurta, and churidar pajama.', 22),
-(8, 'Lavender Bloom Smocked Fit & Flare Midi Dress', 'RedValley', 'western', 599.00, 270.00, 1499.00, 4, 4.6, 1270, 'flipkart', 'Flipkart Trend', 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80', 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80', 'S, M, L, XL', 'Cotton-Rayon Dobby Blend', 'Pastel elegance at its finest. Featuring stretchable smocked bodice, sweetheart neck with puff sleeves, and a breezy A-line flare.', 38)
+-- 4. Core Store Products (Men's Track Pants, Lowers & Sports Shorts)
+INSERT INTO `products` (`id`, `title`, `brand`, `sku`, `category`, `price`, `cost_price`, `mrp`, `rating`, `reviews`, `badge`, `badge_text`, `primary_image`, `secondary_image`, `sizes`, `colors`, `fabric`, `weight`, `dimensions`, `description`, `stock_count`) VALUES
+(1, 'RedValley Fleece Track Pant', 'RedValley', 'RVTPH103F', 'track-pants', 595.00, 360.00, 1195.00, 4.9, 1840, 'bestseller', '370 GSM Winter Fleece', 'images/products/rvtph103f.jpg', 'images/products/rvtph103f.jpg', 'M, L, XL, XXL', 'Black, Blue', 'P.C Fleece 370 GSM', '550 g', '14 x 16 inch', 'Heavyweight 370 GSM P.C brushed fleece men\'s track pant built for winter warmth, gym warmups, and daily comfort.', 60),
+(2, 'RedValley Taiwan 4 Way Lycra Track Pant', 'RedValley', 'RVTPL202', 'lycra-lowers', 455.00, 275.00, 995.00, 4.8, 2190, 'amazon', '4-Way Stretch', 'images/products/rvtpl202.jpg', 'images/products/rvtpl202.jpg', 'M, L, XL, XXL', 'Black, Blue', 'Taiwan 4 Way Lycra', '400 g', '12 x 14 inch', 'Engineered with authentic Taiwan 4-Way Stretch Lycra for unrestricted mobility during workouts, running, and activewear travel.', 75),
+(3, 'RedValley Track PC Cotton Pant', 'RedValley', 'RVTPH102', 'track-pants', 395.00, 240.00, 845.00, 4.7, 2640, 'flipkart', 'PC Cotton Hit', 'images/products/rvtph102.jpg', 'images/products/rvtph102.jpg', 'M, L, XL', 'Black, Blue, Light Grey, Dark Grey', 'P.C Cotton', '300 g', '10 x 14 inch', 'All-season 300 g P.C Cotton men\'s lower available in 4 classic everyday shades.', 80),
+(4, 'RedValley Lycra Track Pant', 'RedValley', 'RVTPL101', 'lycra-lowers', 315.00, 190.00, 645.00, 4.7, 3410, 'hot', '5 Color Variants', 'images/products/rvtpl101.jpg', 'images/products/rvtpl101.jpg', 'M, L, XL, XXL', 'Black, Blue, Light Grey, Royal Blue, Bottle Green', '2 Way Lycra', '250 g', '10 x 14 inch', 'Lightweight 2-Way Lycra men\'s sports lower available in 5 vibrant shades with deep pockets and stretch comfort.', 95),
+(5, 'RedValley N.S Lycra Track Pant', 'RedValley', 'RVTPN301', 'lycra-lowers', 295.00, 180.00, 695.00, 4.8, 1980, 'bestseller', 'Quick-Dry NS', 'images/products/rvtpn301.jpg', 'images/products/rvtpn301.jpg', 'M, L, XL, XXL', 'Black, Blue, Dark Grey', 'N.S Taiwan', '200 g', '10 x 14 inch', 'Featherlight 200 g N.S Taiwan activewear track pant designed for running, cricket, and gym sessions.', 85),
+(6, 'RedValley Track Pant', 'RedValley', 'RVTPH101', 'track-pants', 365.00, 220.00, 995.00, 4.6, 1540, 'flipkart', 'Spun Sinker Fit', 'images/products/rvtph101.jpg', 'images/products/rvtph101.jpg', 'M, L, XL', 'Black, Blue, Light Grey', 'Spun Sinker', '250 g', '10 x 14 inch', 'Classic Spun Sinker knit men\'s lower with soft interior feel and durable stitching.', 70),
+(7, 'RedValley N.S Shorts Sports Wear for Men', 'RedValley', 'RVSN302', 'shorts', 275.00, 165.00, 745.00, 4.8, 2870, 'amazon', 'Sports & Gym', 'images/products/rvsn302.jpg', 'images/products/rvsn302.jpg', 'M, L, XL', 'Black, Blue, Light Grey', 'N.S Taiwan', '150 g', '6 x 8 inch', 'Ultra-light 150 g N.S Taiwan men\'s athletic shorts built for high-intensity workouts and summer sports.', 110),
+(8, 'RedValley P.C Double Strip Shorts for Men', 'RedValley', 'RVSH104', 'shorts', 275.00, 165.00, 745.00, 4.7, 2210, 'hot', 'Double Strip Hit', 'images/products/rvsh104.jpg', 'images/products/rvsh104.jpg', 'M, L, XL, XXL', 'Black, Blue', 'Spun Sinker', '200 g', '6 x 8 inch', 'Sporty double-stripe side-taped men\'s shorts crafted in 200 g Spun Sinker knit.', 100),
+(9, 'RedValley Print Shorts for Men', 'RedValley', 'RVSN303', 'shorts', 325.00, 195.00, 655.00, 4.7, 1360, 'flipkart', 'Printed Summer Edit', 'images/products/rvsn303.jpg', 'images/products/rvsn303.jpg', 'M, L, XL', 'Blue Print, Light Blue Print', 'P.C', '150 g', '6 x 8 inch', 'Fresh summer-ready 150 g P.C printed shorts for men in Blue Print and Light Blue Print designs.', 65),
+(10, 'RedValley Cotton Cargo Track Pant for Men', 'RedValley', 'RVTPC404', 'cargo', 415.00, 250.00, 995.00, 4.9, 2940, 'bestseller', 'Multi-Pocket Cargo', 'images/products/rvtpc404.jpg', 'images/products/rvtpc404.jpg', 'M, L, XL, XXL', 'Black, Blue, Green', 'P.C Cargo', '350 g', '10 x 14 inch', 'Rugged yet super-comfortable 350 g P.C Cargo men\'s track pant with spacious utility flap pockets.', 70)
 ON DUPLICATE KEY UPDATE `title`=`title`;
 
 -- 5. Initial Enquiries & Orders
@@ -277,18 +283,18 @@ CREATE TABLE IF NOT EXISTS `categories` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `categories` (`name`, `slug`, `offer_text`, `image_url`, `badge_pill`, `sort_order`, `is_active`) VALUES
-('Women Ethnic', 'ethnic', 'Up to 60% OFF', 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80', 'Kurtis & Sets', 1, 1),
-('Western Dresses', 'western', 'Starting ₹399', 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=300&q=80', 'Dresses', 2, 1),
-('Men\'s Fashion', 'men', 'Min. 40% OFF', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=300&q=80', 'Shirts & Formals', 3, 1),
-('Co-ord Sets', 'coord', 'Top Trending', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80', 'Co-Ords', 4, 1),
-('Festive Sarees', 'saree', 'Amazon Choice', 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=300&q=80', 'Sarees', 5, 1),
-('Budget Deal Zone', 'flash', 'Meesho Best Value', 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=300&q=80', 'Under ₹699', 6, 1);
+('Fleece & Cotton Lowers', 'track-pants', 'Starting ₹365', 'images/products/rvtph103f.jpg', '370 GSM & PC', 1, 1),
+('Lycra & Gym Tracks', 'lycra-lowers', '4-Way & 2-Way', 'images/products/rvtpl202.jpg', 'Sports Fit', 2, 1),
+('Cargo Track Pants', 'cargo', 'Multi-Pocket Fit', 'images/products/rvtpc404.jpg', 'P.C Cargo', 3, 1),
+('Men\'s Sports Shorts', 'shorts', 'Starting ₹275', 'images/products/rvsh104.jpg', 'Shorts & NS', 4, 1),
+('Budget Under ₹350', 'flash', 'Factory Direct', 'images/products/rvtpn301.jpg', 'Best Value', 5, 1),
+('Top Bestsellers', 'bestseller', 'Rated 4.8★+', 'images/products/rvtpl101.jpg', 'Hot Drops', 6, 1);
 
 -- 10. HERO SLIDER BANNER TABLE
 CREATE TABLE IF NOT EXISTS `hero_slides` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `slide_order` INT DEFAULT 1,
-    `badge_text` VARCHAR(255) DEFAULT 'Certified 100% Genuine Designer Fashion',
+    `badge_text` VARCHAR(255) DEFAULT 'Men\'s Track Pants, Lowers & Sportswear Specialists',
     `title` TEXT NOT NULL,
     `description` TEXT NOT NULL,
     `bg_image` TEXT NOT NULL,
@@ -301,8 +307,8 @@ CREATE TABLE IF NOT EXISTS `hero_slides` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `hero_slides` (`id`, `slide_order`, `badge_text`, `title`, `description`, `bg_image`, `btn1_text`, `btn1_link`, `btn2_text`, `btn2_link`, `is_active`) VALUES
-(1, 1, 'Certified 100% Genuine Designer Fashion', 'RedValley <span class=\"gradient-text\">Signature</span> Festive & Streetwear', 'Upgrade your everyday wardrobe with our trending Kurtis, stylish Western Co-ords & Men\'s Formals. Also order with lightning-fast delivery via Amazon Prime & Flipkart Assured!', 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80', 'Explore RedValley Collection', '#products-section', 'Buy on Amazon & Flipkart', '#marketplace-section', 1),
-(2, 2, 'Trending Festive & Everyday Styles at Factory Direct Prices', 'Budget Friendly <span class=\"gradient-text\">Luxury Everyday</span> Looks', 'Pure Cotton Anarkalis, Chikankari sets, and Designer Satin Westerns starting at just ₹499. Verified genuine fabrics.', 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=80', 'Shop Trending Ethnic Wear', '#products-section', 'View Verified Reviews', '#marketplace-section', 1);
+(1, 1, 'Men\'s Track Pants, Lowers & Sportswear Specialists', 'RedValley <span class=\"gradient-text\">Men\'s Lowers</span> & Track Pants', '370 GSM P.C Fleece, Taiwan 4-Way Stretch Lycra, Cotton Cargo Track Pants & Sports Shorts starting at ₹275. Multiple colour variants & sizes M to XXL ready to ship!', 'images/hero/hero_mens_joggers.jpg', 'Explore All 10 Styles', '#products-section', 'Buy on Amazon & Flipkart', '#marketplace-section', 1),
+(2, 2, 'Factory Direct Pricing • Multiple Colour Variants Ready', 'Built For <span class=\"gradient-text\">Gym, Sports & Daily</span> Comfort', 'Taiwan 4-Way Lycra, N.S Quick-Dry Shorts & Double-Strip Knit Lowers crafted for rugged durability & stretch comfort. Order retail or wholesale directly!', 'images/products/rvtpl202.jpg', 'Shop Lycra & Shorts', '#products-section', 'View Store Assurances', '#marketplace-section', 1);
 
 -- 11. FOOTER COLLECTIONS LINKS TABLE
 CREATE TABLE IF NOT EXISTS `footer_collections` (
@@ -316,9 +322,9 @@ CREATE TABLE IF NOT EXISTS `footer_collections` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `footer_collections` (`id`, `title`, `category_slug`, `link_url`, `sort_order`, `is_active`) VALUES
-(1, 'Kurtis & Suit Sets', 'ethnic', '#products-section', 1, 1),
-(2, 'Western Maxi Dresses', 'western', '#products-section', 2, 1),
-(3, 'Satin Co-ord Sets', 'coord', '#products-section', 3, 1),
-(4, 'Men\'s Casual Shirts', 'men', '#products-section', 4, 1),
-(5, 'Designer Georgette Sarees', 'saree', '#products-section', 5, 1),
-(6, 'Flash Deals Under ₹699', 'flash', '#products-section', 6, 1);
+(1, '370 GSM Fleece Track Pants', 'track-pants', '#products-section', 1, 1),
+(2, 'Taiwan 4-Way Lycra Lowers', 'lycra-lowers', '#products-section', 2, 1),
+(3, 'P.C Cotton Cargo Lowers', 'cargo', '#products-section', 3, 1),
+(4, 'N.S Sports & Double-Strip Shorts', 'shorts', '#products-section', 4, 1),
+(5, 'Printed Men\'s Summer Shorts', 'shorts', '#products-section', 5, 1),
+(6, 'Factory Deals Under ₹350', 'flash', '#products-section', 6, 1);

@@ -363,14 +363,13 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
                         <p style="font-size:0.75rem; color:#94a3b8;">Track Cost Price vs Selling Price, stock levels & vendor supplies</p>
                     </div>
                     <div class="table-controls">
-                        <input type="text" id="productSearchInput" class="search-input-admin" placeholder="Search title, fabric...">
+                        <input type="text" id="productSearchInput" class="search-input-admin" placeholder="Search SKU, title, material, colour...">
                         <select id="productCategoryFilter" class="select-admin">
                             <option value="all">All Categories</option>
-                            <option value="ethnic">Women Ethnic</option>
-                            <option value="western">Western Wear</option>
-                            <option value="coord">Co-ord Sets</option>
-                            <option value="saree">Festive Sarees</option>
-                            <option value="men">Men's Fashion</option>
+                            <option value="track-pants">Fleece &amp; Cotton Lowers</option>
+                            <option value="lycra-lowers">Lycra &amp; Gym Tracks</option>
+                            <option value="cargo">Cargo Track Pants</option>
+                            <option value="shorts">Men's Sports Shorts</option>
                         </select>
                         <button class="btn-admin btn-primary-admin" onclick="openAddProductModal()">
                             <i class="fa-solid fa-plus"></i> Add New Product
@@ -1083,27 +1082,32 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
 
     <!-- MODAL 2: ADD / EDIT PRODUCT -->
     <div class="admin-modal-overlay" id="productModal">
-        <div class="admin-modal-card">
+        <div class="admin-modal-card" style="max-width:720px;">
             <button class="modal-close-btn" onclick="closeAdminModal('productModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h3 id="productModalTitle">Add New Designer Product</h3>
+            <h3 id="productModalTitle">Add New Men's Product</h3>
 
             <form id="productForm" onsubmit="saveProduct(event)">
                 <input type="hidden" id="productIdInput">
 
-                <div class="form-control-admin">
-                    <label for="prodTitle">Product Title *</label>
-                    <input type="text" id="prodTitle" placeholder="e.g. Maroon Embroidered Pure Cotton Anarkali Set" required>
+                <div class="form-grid-2">
+                    <div class="form-control-admin">
+                        <label for="prodTitle">Product Title *</label>
+                        <input type="text" id="prodTitle" placeholder="e.g. RedValley Fleece Track Pant" required>
+                    </div>
+                    <div class="form-control-admin">
+                        <label for="prodSku">SKU Code *</label>
+                        <input type="text" id="prodSku" placeholder="e.g. RVTPH103F" required>
+                    </div>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-control-admin">
                         <label for="prodCategory">Category</label>
                         <select id="prodCategory" required>
-                            <option value="ethnic">Women Ethnic</option>
-                            <option value="western">Western Wear</option>
-                            <option value="coord">Co-ord Sets</option>
-                            <option value="saree">Festive Sarees</option>
-                            <option value="men">Men's Fashion</option>
+                            <option value="track-pants">Fleece &amp; Cotton Lowers</option>
+                            <option value="lycra-lowers">Lycra &amp; Gym Tracks</option>
+                            <option value="cargo">Cargo Track Pants</option>
+                            <option value="shorts">Men's Sports Shorts</option>
                         </select>
                     </div>
                     <div class="form-control-admin">
@@ -1117,42 +1121,74 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
                 <div class="form-grid-3">
                     <div class="form-control-admin">
                         <label for="prodCostPrice">Cost / Purchase Price (₹)</label>
-                        <input type="number" id="prodCostPrice" placeholder="450" step="1" min="0">
+                        <input type="number" id="prodCostPrice" placeholder="360" step="1" min="0">
                     </div>
                     <div class="form-control-admin">
                         <label for="prodPrice">Selling Price (₹) *</label>
-                        <input type="number" id="prodPrice" placeholder="899" step="1" min="1" required>
+                        <input type="number" id="prodPrice" placeholder="595" step="1" min="1" required>
                     </div>
                     <div class="form-control-admin">
                         <label for="prodMrp">MRP Price (₹)</label>
-                        <input type="number" id="prodMrp" placeholder="2499" step="1" min="1">
+                        <input type="number" id="prodMrp" placeholder="1195" step="1" min="1">
                     </div>
                 </div>
 
-                <div class="form-grid-2">
+                <div class="form-grid-3">
                     <div class="form-control-admin">
-                        <label for="prodStock">Available Stock Count *</label>
+                        <label for="prodStock">Available Stock *</label>
                         <input type="number" id="prodStock" value="50" min="0" required>
                     </div>
                     <div class="form-control-admin">
-                        <label for="prodSizes">Available Sizes (Comma Separated)</label>
-                        <input type="text" id="prodSizes" value="S, M, L, XL, XXL" placeholder="e.g. S, M, L, XL">
+                        <label for="prodSizes">Sizes (Comma Separated)</label>
+                        <input type="text" id="prodSizes" value="M, L, XL, XXL" placeholder="M, L, XL, XXL">
+                    </div>
+                    <div class="form-control-admin">
+                        <label for="prodColors">Colour Variants (Comma Sep.)</label>
+                        <input type="text" id="prodColors" value="Black, Blue" placeholder="Black, Blue, Light Grey">
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-control-admin">
+                        <label for="prodFabric">Material / Fabric *</label>
+                        <input type="text" id="prodFabric" placeholder="e.g. P.C Fleece 370 GSM">
+                    </div>
+                    <div class="form-control-admin">
+                        <label for="prodWeight">Weight</label>
+                        <input type="text" id="prodWeight" placeholder="e.g. 550 g">
+                    </div>
+                    <div class="form-control-admin">
+                        <label for="prodDimensions">Packing Dimension</label>
+                        <input type="text" id="prodDimensions" placeholder="e.g. 14 x 16 inch">
                     </div>
                 </div>
 
                 <div class="form-control-admin">
-                    <label for="prodImage">Primary High-Res Image URL *</label>
-                    <input type="url" id="prodImage" placeholder="https://images.unsplash.com/..." required>
+                    <label for="prodImage">Primary Product Photo (Upload Shoot Photo or Enter Path/URL) *</label>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <img id="prodImagePreview" src="../redvalley_logo.png" alt="Preview" style="width:50px; height:58px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
+                        <input type="text" id="prodImage" placeholder="images/products/rvtph103f.jpg or https://..." required style="flex:1; min-width:200px;" oninput="previewAdminProductImg(this.value)">
+                        <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:9px 12px; font-size:0.78rem; white-space:nowrap;">
+                            <i class="fa-solid fa-camera"></i> Upload Shoot Photo
+                            <input type="file" id="prodImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodImage', 'prodImagePreview')">
+                        </label>
+                    </div>
                 </div>
 
                 <div class="form-control-admin">
-                    <label for="prodFabric">Fabric & Work Specifications</label>
-                    <input type="text" id="prodFabric" placeholder="e.g. 100% Mulmul Cotton with Gold Zari Border">
+                    <label for="prodSecondaryImage">Secondary / Hover Angle Photo (Optional)</label>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="prodSecondaryImage" placeholder="Optional 2nd angle image path or URL" style="flex:1; min-width:200px;">
+                        <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:9px 12px; font-size:0.78rem; white-space:nowrap;">
+                            <i class="fa-solid fa-images"></i> Upload 2nd Angle
+                            <input type="file" id="prodSecondaryImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodSecondaryImage', null)">
+                        </label>
+                    </div>
                 </div>
 
                 <div class="form-control-admin">
                     <label for="prodDesc">Product Description</label>
-                    <textarea id="prodDesc" rows="2" placeholder="Describe the style, fit, and elegance..."></textarea>
+                    <textarea id="prodDesc" rows="2" placeholder="Describe fit, GSM, pockets, drawstring, athletic use..."></textarea>
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
@@ -1440,28 +1476,28 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
                 <div class="form-grid-2">
                     <div class="form-control-admin">
                         <label>Category Name *</label>
-                        <input type="text" id="catName" placeholder="e.g. Designer Kurtis" required oninput="autoSlugCategory(this.value)">
+                        <input type="text" id="catName" placeholder="e.g. Fleece & Cotton Lowers" required oninput="autoSlugCategory(this.value)">
                     </div>
                     <div class="form-control-admin">
                         <label>Slug / Filter Key *</label>
-                        <input type="text" id="catSlug" placeholder="e.g. kurtis" required>
+                        <input type="text" id="catSlug" placeholder="e.g. track-pants" required>
                     </div>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-control-admin">
-                        <label>Offer Text (e.g. Up to 60% OFF)</label>
-                        <input type="text" id="catOffer" placeholder="e.g. Starting ₹499">
+                        <label>Offer Text (e.g. Starting ₹275)</label>
+                        <input type="text" id="catOffer" placeholder="e.g. Starting ₹275">
                     </div>
                     <div class="form-control-admin">
                         <label>Badge Pill (Tag on circle)</label>
-                        <input type="text" id="catBadgePill" placeholder="e.g. Best Deals">
+                        <input type="text" id="catBadgePill" placeholder="e.g. 370 GSM & PC">
                     </div>
                 </div>
 
                 <div class="form-control-admin">
-                    <label>Category Circle Image URL *</label>
-                    <input type="url" id="catImageUrl" placeholder="https://images.unsplash.com/..." required>
+                    <label>Category Circle Image URL / Path *</label>
+                    <input type="text" id="catImageUrl" placeholder="images/products/rvtph103f.jpg or https://..." required>
                 </div>
 
                 <div class="form-grid-2">
@@ -1511,8 +1547,8 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
                 </div>
 
                 <div class="form-control-admin">
-                    <label>Background Image URL *</label>
-                    <input type="url" id="slideImage" placeholder="https://images.unsplash.com/photo-..." required oninput="previewSlideImage(this.value)">
+                    <label>Background Image URL / Path *</label>
+                    <input type="text" id="slideImage" placeholder="images/hero/hero_mens_joggers.jpg or https://..." required oninput="previewSlideImage(this.value)">
                     <div id="slideImagePreviewBox" style="margin-top:8px; height:100px; border-radius:8px; overflow:hidden; display:none; border:1px solid #262c42;">
                         <img id="slideImagePreview" src="" alt="Slide Preview" style="width:100%; height:100%; object-fit:cover;">
                     </div>
@@ -1665,6 +1701,6 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
     </div>
 
     <!-- Admin Panel JavaScript -->
-    <script src="assets/admin.js?v=12.0"></script>
+    <script src="assets/admin.js?v=13.0"></script>
 </body>
 </html>

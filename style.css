@@ -6213,4 +6213,128 @@ header, section, footer, main, aside, article {
     gap: 10px;
 }
 
+/* --- Men's Lowers Variant Swatches & Technical Specs --- */
+.card-variant-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+.swatch-dots-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.color-swatch-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid rgba(15, 23, 42, 0.25);
+    flex-shrink: 0;
+}
+
+.swatch-label-txt {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 2px;
+}
+
+.card-size-summary {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.card-specs-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.69rem;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.card-specs-mini i {
+    color: var(--primary);
+    font-size: 0.68rem;
+}
+
+.modal-color-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-variant-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-variant-btn:hover {
+    border-color: var(--primary);
+}
+
+.color-variant-btn.active {
+    background: #fff0f3;
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(201, 24, 74, 0.14);
+}
+
+.modal-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.spec-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.spec-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.4px;
+}
+
+.spec-val {
+    font-size: 0.82rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+
 
