@@ -1163,26 +1163,84 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
                     </div>
                 </div>
 
-                <div class="form-control-admin">
-                    <label for="prodImage">Primary Product Photo (Upload Shoot Photo or Enter Path/URL) *</label>
-                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                        <img id="prodImagePreview" src="../redvalley_logo.png" alt="Preview" style="width:50px; height:58px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
-                        <input type="text" id="prodImage" placeholder="images/products/rvtph103f.jpg or https://..." required style="flex:1; min-width:200px;" oninput="previewAdminProductImg(this.value)">
-                        <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:9px 12px; font-size:0.78rem; white-space:nowrap;">
-                            <i class="fa-solid fa-camera"></i> Upload Shoot Photo
-                            <input type="file" id="prodImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodImage', 'prodImagePreview')">
+                <div style="background:rgba(15, 23, 42, 0.55); border:1px solid #262c42; border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                        <label style="margin:0; color:#fff; font-weight:700; font-size:0.84rem;">
+                            <i class="fa-solid fa-images" style="color:#ff758f;"></i> Product Gallery (Front, Side, Back, Catalog &amp; Extra Photos)
                         </label>
+                        <span style="font-size:0.7rem; color:#94a3b8;">Upload 4+ angles &amp; catalog shots for the website modal</span>
                     </div>
-                </div>
 
-                <div class="form-control-admin">
-                    <label for="prodSecondaryImage">Secondary / Hover Angle Photo (Optional)</label>
-                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                        <input type="text" id="prodSecondaryImage" placeholder="Optional 2nd angle image path or URL" style="flex:1; min-width:200px;">
-                        <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:9px 12px; font-size:0.78rem; white-space:nowrap;">
-                            <i class="fa-solid fa-images"></i> Upload 2nd Angle
-                            <input type="file" id="prodSecondaryImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodSecondaryImage', null)">
-                        </label>
+                    <!-- 1. Front View (Primary) -->
+                    <div class="form-control-admin" style="margin-bottom:10px;">
+                        <label for="prodImage">1. Front / Main View Photo *</label>
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                            <img id="prodImagePreview" src="../redvalley_logo.png" alt="Front Preview" style="width:46px; height:54px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
+                            <input type="text" id="prodImage" placeholder="images/products/rvtph103f.jpg or https://..." required style="flex:1; min-width:190px;" oninput="previewAdminProductImg(this.value, 'prodImagePreview')">
+                            <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:8px 11px; font-size:0.75rem; white-space:nowrap;">
+                                <i class="fa-solid fa-camera"></i> Upload Front
+                                <input type="file" id="prodImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodImage', 'prodImagePreview')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Side View -->
+                    <div class="form-control-admin" style="margin-bottom:10px;">
+                        <label for="prodSecondaryImage">2. Side View Photo (Also shows on Card Hover)</label>
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                            <img id="prodSidePreview" src="../redvalley_logo.png" alt="Side Preview" style="width:46px; height:54px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
+                            <input type="text" id="prodSecondaryImage" placeholder="Optional Side View photo path or URL" style="flex:1; min-width:190px;" oninput="previewAdminProductImg(this.value, 'prodSidePreview')">
+                            <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:8px 11px; font-size:0.75rem; white-space:nowrap;">
+                                <i class="fa-solid fa-camera"></i> Upload Side View
+                                <input type="file" id="prodSecondaryImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodSecondaryImage', 'prodSidePreview')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Back View -->
+                    <div class="form-control-admin" style="margin-bottom:10px;">
+                        <label for="prodBackImage">3. Back View Photo</label>
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                            <img id="prodBackPreview" src="../redvalley_logo.png" alt="Back Preview" style="width:46px; height:54px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
+                            <input type="text" id="prodBackImage" placeholder="Optional Back View photo path or URL" style="flex:1; min-width:190px;" oninput="previewAdminProductImg(this.value, 'prodBackPreview')">
+                            <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:8px 11px; font-size:0.75rem; white-space:nowrap;">
+                                <i class="fa-solid fa-camera"></i> Upload Back View
+                                <input type="file" id="prodBackImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodBackImage', 'prodBackPreview')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Catalog / Fabric Close-up View -->
+                    <div class="form-control-admin" style="margin-bottom:12px;">
+                        <label for="prodCatalogImage">4. Catalog / Fabric &amp; Detail Photo</label>
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                            <img id="prodCatalogPreview" src="../redvalley_logo.png" alt="Catalog Preview" style="width:46px; height:54px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; flex-shrink:0;">
+                            <input type="text" id="prodCatalogImage" placeholder="Optional Catalog / Size Tag / Close-up URL" style="flex:1; min-width:190px;" oninput="previewAdminProductImg(this.value, 'prodCatalogPreview')">
+                            <label class="btn-admin btn-secondary-admin" style="cursor:pointer; margin:0; padding:8px 11px; font-size:0.75rem; white-space:nowrap;">
+                                <i class="fa-solid fa-camera"></i> Upload Catalog
+                                <input type="file" id="prodCatalogImageFile" accept="image/*" style="display:none;" onchange="uploadProductPhoto(this, 'prodCatalogImage', 'prodCatalogPreview')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 5. Extra Gallery Photos (Add 4+ More Photos) -->
+                    <div class="form-control-admin" style="margin-bottom:0; border-top:1px dashed #262c42; padding-top:10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                            <label style="margin:0;">5. Additional Catalog / Colour Photos (Add 4+ More Photos)</label>
+                            <label class="btn-admin btn-primary-admin" style="cursor:pointer; margin:0; padding:6px 11px; font-size:0.74rem;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Multiple Photos
+                                <input type="file" id="prodExtraGalleryFiles" accept="image/*" multiple style="display:none;" onchange="uploadExtraGalleryPhotos(this)">
+                            </label>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:10px;">
+                            <input type="text" id="prodExtraGalleryUrlInput" placeholder="Or paste extra image URL / path and click Add" style="flex:1;">
+                            <button type="button" class="btn-admin btn-secondary-admin" onclick="addExtraGalleryUrl()" style="padding:7px 12px; font-size:0.76rem; white-space:nowrap;">
+                                <i class="fa-solid fa-plus"></i> Add URL
+                            </button>
+                        </div>
+                        <div id="prodExtraGalleryList" style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <!-- Dynamically rendered extra photos -->
+                        </div>
                     </div>
                 </div>
 
@@ -1701,6 +1759,6 @@ $adminRole = $_SESSION['admin_role'] ?? 'Super Admin';
     </div>
 
     <!-- Admin Panel JavaScript -->
-    <script src="assets/admin.js?v=13.0"></script>
+    <script src="assets/admin.js?v=14.0"></script>
 </body>
 </html>

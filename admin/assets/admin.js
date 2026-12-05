@@ -1857,14 +1857,76 @@ async function saveEnquiryUpdate(e) {
 
 
 // Product Modal
+let adminExtraGallery = [];
+
+function renderAdminExtraGallery() {
+    const container = document.getElementById('prodExtraGalleryList');
+    if (!container) return;
+    if (!adminExtraGallery || adminExtraGallery.length === 0) {
+        container.innerHTML = `<span style="font-size:0.74rem; color:#64748b;">No extra photos added yet. You can upload 4+ more catalog / colour shots above.</span>`;
+        return;
+    }
+    container.innerHTML = adminExtraGallery.map((url, idx) => `
+        <div style="position:relative; width:64px; text-align:center;">
+            <img src="${resolveAdminImg(url)}" onerror="this.src='../redvalley_logo.png'" style="width:64px; height:74px; border-radius:8px; object-fit:cover; border:1px solid #334155; background:#0f121d; display:block;">
+            <button type="button" onclick="removeExtraGalleryPhoto(${idx})" title="Remove photo" style="position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%; background:#e11d48; color:#fff; border:none; font-size:0.68rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center;">&times;</button>
+            <span style="font-size:0.64rem; color:#94a3b8; display:block; margin-top:2px;">Extra ${idx + 1}</span>
+        </div>
+    `).join('');
+}
+
+function addExtraGalleryUrl() {
+    const inp = document.getElementById('prodExtraGalleryUrlInput');
+    if (!inp) return;
+    const val = inp.value.trim();
+    if (!val) return;
+    adminExtraGallery.push(val);
+    inp.value = '';
+    renderAdminExtraGallery();
+}
+
+function removeExtraGalleryPhoto(idx) {
+    adminExtraGallery.splice(idx, 1);
+    renderAdminExtraGallery();
+}
+
+async function uploadExtraGalleryPhotos(input) {
+    if (!input.files || input.files.length === 0) return;
+    let uploadedCount = 0;
+    for (let i = 0; i < input.files.length; i++) {
+        const fd = new FormData();
+        fd.append('action', 'upload_image');
+        fd.append('image_file', input.files[i]);
+        try {
+            const res = await fetch('../api/products.php', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.success && data.image_url) {
+                adminExtraGallery.push(data.image_url);
+                uploadedCount++;
+            }
+        } catch (e) {}
+    }
+    input.value = '';
+    renderAdminExtraGallery();
+    if (uploadedCount > 0) {
+        alert(`${uploadedCount} photo(s) uploaded! Click "Save Product" to publish them.`);
+    } else {
+        alert('Could not upload selected photo(s).');
+    }
+}
+
 function openAddProductModal() {
     document.getElementById('productModalTitle').textContent = 'Add New Men\'s Product';
     document.getElementById('productIdInput').value = '';
     document.getElementById('productForm').reset();
     document.getElementById('prodSizes').value = 'M, L, XL, XXL';
     document.getElementById('prodColors').value = 'Black, Blue';
-    const prev = document.getElementById('prodImagePreview');
-    if (prev) prev.src = '../redvalley_logo.png';
+    adminExtraGallery = [];
+    previewAdminProductImg('', 'prodImagePreview');
+    previewAdminProductImg('', 'prodSidePreview');
+    previewAdminProductImg('', 'prodBackPreview');
+    previewAdminProductImg('', 'prodCatalogPreview');
+    renderAdminExtraGallery();
     openAdminModal('productModal');
 }
 
@@ -1885,18 +1947,37 @@ function openEditProductModal(id) {
     document.getElementById('prodSizes').value = Array.isArray(prod.sizes) ? prod.sizes.join(', ') : (prod.sizes || 'M, L, XL');
     document.getElementById('prodColors').value = prod.colors || 'Black, Blue';
     document.getElementById('prodImage').value = prod.primary_image || '';
-    document.getElementById('prodSecondaryImage').value = prod.secondary_image || '';
+    document.getElementById('prodSecondaryImage').value = (prod.secondary_image && prod.secondary_image !== prod.primary_image) ? prod.secondary_image : '';
+    document.getElementById('prodBackImage').value = prod.back_image || '';
+    document.getElementById('prodCatalogImage').value = prod.catalog_image || '';
     document.getElementById('prodFabric').value = prod.fabric || '';
     document.getElementById('prodWeight').value = prod.weight || '';
     document.getElementById('prodDimensions').value = prod.dimensions || '';
     document.getElementById('prodDesc').value = prod.description || '';
 
-    previewAdminProductImg(prod.primary_image || '');
+    if (Array.isArray(prod.gallery_images_list)) {
+        adminExtraGallery = [...prod.gallery_images_list];
+    } else if (typeof prod.gallery_images === 'string' && prod.gallery_images.trim()) {
+        try {
+            const parsed = JSON.parse(prod.gallery_images);
+            adminExtraGallery = Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            adminExtraGallery = [];
+        }
+    } else {
+        adminExtraGallery = [];
+    }
+
+    previewAdminProductImg(prod.primary_image || '', 'prodImagePreview');
+    previewAdminProductImg(document.getElementById('prodSecondaryImage').value, 'prodSidePreview');
+    previewAdminProductImg(prod.back_image || '', 'prodBackPreview');
+    previewAdminProductImg(prod.catalog_image || '', 'prodCatalogPreview');
+    renderAdminExtraGallery();
     openAdminModal('productModal');
 }
 
-function previewAdminProductImg(url) {
-    const prev = document.getElementById('prodImagePreview');
+function previewAdminProductImg(url, previewId = 'prodImagePreview') {
+    const prev = document.getElementById(previewId);
     if (prev) prev.src = resolveAdminImg(url);
 }
 
@@ -1915,8 +1996,8 @@ async function uploadProductPhoto(input, targetInputId, previewImgId) {
         if (data.success && data.image_url) {
             const targetEl = document.getElementById(targetInputId);
             if (targetEl) targetEl.value = data.image_url;
-            if (previewImgId) previewAdminProductImg(data.image_url);
-            alert('Product shoot photo uploaded successfully! Click Save Product to publish.');
+            if (previewImgId) previewAdminProductImg(data.image_url, previewImgId);
+            alert('Photo uploaded successfully! Click Save Product to publish.');
         } else {
             alert(data.message || 'Image upload failed');
         }
@@ -1934,6 +2015,8 @@ async function saveProduct(e) {
 
     const primaryImg = document.getElementById('prodImage').value.trim();
     const secondaryImg = (document.getElementById('prodSecondaryImage')?.value.trim()) || primaryImg;
+    const backImg = (document.getElementById('prodBackImage')?.value.trim()) || '';
+    const catalogImg = (document.getElementById('prodCatalogImage')?.value.trim()) || '';
 
     const payload = {
         title: document.getElementById('prodTitle').value.trim(),
@@ -1948,6 +2031,9 @@ async function saveProduct(e) {
         colors: document.getElementById('prodColors').value.trim(),
         primary_image: primaryImg,
         secondary_image: secondaryImg,
+        back_image: backImg,
+        catalog_image: catalogImg,
+        gallery_images: adminExtraGallery,
         fabric: document.getElementById('prodFabric').value.trim(),
         weight: document.getElementById('prodWeight').value.trim(),
         dimensions: document.getElementById('prodDimensions').value.trim(),

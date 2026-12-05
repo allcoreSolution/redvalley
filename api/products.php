@@ -37,6 +37,8 @@ if ($method === 'GET') {
         if ($product) {
             $product['sizes'] = array_map('trim', explode(',', $product['sizes'] ?? 'M, L, XL'));
             $product['colors_list'] = array_filter(array_map('trim', explode(',', $product['colors'] ?? 'Black, Blue')));
+            $galleryDecoded = !empty($product['gallery_images']) ? json_decode($product['gallery_images'], true) : [];
+            $product['gallery_images_list'] = is_array($galleryDecoded) ? array_values(array_filter(array_map('trim', $galleryDecoded))) : [];
             jsonResponse(true, ['product' => $product]);
         } else {
             jsonResponse(false, [], 'Product not found.', 404);
@@ -74,6 +76,8 @@ if ($method === 'GET') {
     foreach ($products as &$p) {
         $p['sizes'] = array_map('trim', explode(',', $p['sizes'] ?? 'M, L, XL'));
         $p['colors_list'] = array_filter(array_map('trim', explode(',', $p['colors'] ?? 'Black, Blue')));
+        $galleryDecoded = !empty($p['gallery_images']) ? json_decode($p['gallery_images'], true) : [];
+        $p['gallery_images_list'] = is_array($galleryDecoded) ? array_values(array_filter(array_map('trim', $galleryDecoded))) : [];
     }
 
     jsonResponse(true, ['products' => $products, 'total' => count($products)]);
@@ -118,6 +122,14 @@ elseif ($method === 'POST') {
     $vendor_id = isset($data['vendor_id']) && intval($data['vendor_id']) > 0 ? intval($data['vendor_id']) : null;
     $primary_image = trim($data['primary_image'] ?? '');
     $secondary_image = trim($data['secondary_image'] ?? '') ?: $primary_image;
+    $back_image = trim($data['back_image'] ?? '');
+    $catalog_image = trim($data['catalog_image'] ?? '');
+    $rawGallery = $data['gallery_images'] ?? [];
+    if (is_string($rawGallery)) {
+        $decoded = json_decode($rawGallery, true);
+        $rawGallery = is_array($decoded) ? $decoded : array_filter(array_map('trim', explode(',', $rawGallery)));
+    }
+    $gallery_images = json_encode(array_values(array_filter(array_map('trim', is_array($rawGallery) ? $rawGallery : []))));
     $sizes = trim($data['sizes'] ?? 'M, L, XL, XXL');
     $colors = trim($data['colors'] ?? 'Black, Blue');
     $fabric = trim($data['fabric'] ?? '');
@@ -135,9 +147,9 @@ elseif ($method === 'POST') {
     }
 
     $stmt = $db->prepare("INSERT INTO products 
-        (title, brand, sku, category, price, cost_price, mrp, vendor_id, primary_image, secondary_image, sizes, colors, fabric, weight, dimensions, description, stock_count, badge, badge_text, amazon_link, flipkart_link)
+        (title, brand, sku, category, price, cost_price, mrp, vendor_id, primary_image, secondary_image, back_image, catalog_image, gallery_images, sizes, colors, fabric, weight, dimensions, description, stock_count, badge, badge_text, amazon_link, flipkart_link)
         VALUES 
-        (:title, 'RedValley', :sku, :category, :price, :cost_price, :mrp, :vendor_id, :primary_image, :secondary_image, :sizes, :colors, :fabric, :weight, :dimensions, :description, :stock_count, :badge, :badge_text, :amazon_link, :flipkart_link)");
+        (:title, 'RedValley', :sku, :category, :price, :cost_price, :mrp, :vendor_id, :primary_image, :secondary_image, :back_image, :catalog_image, :gallery_images, :sizes, :colors, :fabric, :weight, :dimensions, :description, :stock_count, :badge, :badge_text, :amazon_link, :flipkart_link)");
 
     $stmt->execute([
         ':title' => $title,
@@ -149,6 +161,9 @@ elseif ($method === 'POST') {
         ':vendor_id' => $vendor_id,
         ':primary_image' => $primary_image,
         ':secondary_image' => $secondary_image,
+        ':back_image' => $back_image,
+        ':catalog_image' => $catalog_image,
+        ':gallery_images' => $gallery_images,
         ':sizes' => $sizes,
         ':colors' => $colors,
         ':fabric' => $fabric,
@@ -176,7 +191,11 @@ elseif ($method === 'PUT') {
         jsonResponse(false, [], 'Valid product ID is required.', 400);
     }
 
-    $fields = ['title', 'sku', 'category', 'price', 'cost_price', 'mrp', 'vendor_id', 'stock_count', 'fabric', 'weight', 'dimensions', 'colors', 'description', 'primary_image', 'secondary_image', 'sizes', 'badge', 'badge_text', 'is_active'];
+    if (isset($data['gallery_images']) && is_array($data['gallery_images'])) {
+        $data['gallery_images'] = json_encode(array_values(array_filter(array_map('trim', $data['gallery_images']))));
+    }
+
+    $fields = ['title', 'sku', 'category', 'price', 'cost_price', 'mrp', 'vendor_id', 'stock_count', 'fabric', 'weight', 'dimensions', 'colors', 'description', 'primary_image', 'secondary_image', 'back_image', 'catalog_image', 'gallery_images', 'sizes', 'badge', 'badge_text', 'is_active'];
     $updates = [];
     $params = [':id' => $id];
 

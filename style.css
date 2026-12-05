@@ -6336,5 +6336,125 @@ header, section, footer, main, aside, article {
     font-weight: 700;
 }
 
+/* --- Multi-View Modal Image Gallery (Front / Side / Back / Catalog / Extra) --- */
+.modal-main-stage {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #f1f3f6;
+}
+
+.modal-angle-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    z-index: 3;
+}
+
+.modal-photo-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    z-index: 3;
+}
+
+.modal-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    z-index: 4;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.modal-nav-arrow:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.modal-nav-arrow.prev { left: 10px; }
+.modal-nav-arrow.next { right: 10px; }
+
+.modal-thumbs-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-thumb-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.modal-thumb-card:hover {
+    border-color: #ff758f;
+}
+
+.modal-thumb-card.active {
+    border-color: var(--primary);
+    background: #fff0f3;
+}
+
+.modal-thumb-img {
+    width: 62px;
+    height: 74px;
+    border-radius: 6px;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-thumb-label {
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+    max-width: 66px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.modal-thumb-card.active .modal-thumb-label {
+    color: var(--primary);
+}
+
+
 
 

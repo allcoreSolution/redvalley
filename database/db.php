@@ -251,15 +251,18 @@ class Database {
             }
         } catch (Exception $e) {}
 
-        // 4. Ensure cost_price, vendor_id, sku, colors, weight, dimensions columns exist on products table
+        // 4. Ensure cost_price, vendor_id, sku, colors, weight, dimensions, multi-view gallery columns exist on products table
         try {
             $prodCols = [
-                'cost_price' => "DECIMAL(10,2) DEFAULT 0.00 AFTER `price`",
-                'vendor_id'  => "INT DEFAULT NULL AFTER `cost_price`",
-                'sku'        => "VARCHAR(60) DEFAULT NULL AFTER `brand`",
-                'colors'     => "VARCHAR(255) DEFAULT 'Black, Blue' AFTER `sizes`",
-                'weight'     => "VARCHAR(60) DEFAULT NULL AFTER `fabric`",
-                'dimensions' => "VARCHAR(60) DEFAULT NULL AFTER `weight`"
+                'cost_price'     => "DECIMAL(10,2) DEFAULT 0.00 AFTER `price`",
+                'vendor_id'      => "INT DEFAULT NULL AFTER `cost_price`",
+                'sku'            => "VARCHAR(60) DEFAULT NULL AFTER `brand`",
+                'colors'         => "VARCHAR(255) DEFAULT 'Black, Blue' AFTER `sizes`",
+                'weight'         => "VARCHAR(60) DEFAULT NULL AFTER `fabric`",
+                'dimensions'     => "VARCHAR(60) DEFAULT NULL AFTER `weight`",
+                'back_image'     => "TEXT DEFAULT NULL AFTER `secondary_image`",
+                'catalog_image'  => "TEXT DEFAULT NULL AFTER `back_image`",
+                'gallery_images' => "TEXT DEFAULT NULL AFTER `catalog_image`"
             ];
             foreach ($prodCols as $pCol => $pDef) {
                 $chk = $this->pdo->query("SHOW COLUMNS FROM `products` LIKE '$pCol'")->fetch();

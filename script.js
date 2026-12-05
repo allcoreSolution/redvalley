@@ -585,6 +585,9 @@ async function syncProductsWithDB() {
                     flipkartLink: p.flipkart_link || 'https://www.flipkart.com',
                     primaryImage: p.primary_image,
                     secondaryImage: p.secondary_image || p.primary_image,
+                    backImage: p.back_image || '',
+                    catalogImage: p.catalog_image || '',
+                    galleryImages: Array.isArray(p.gallery_images_list) ? p.gallery_images_list : [],
                     sizes: Array.isArray(p.sizes) ? p.sizes : (p.sizes ? p.sizes.split(',').map(s=>s.trim()) : ['M','L','XL']),
                     colors: colorsStr,
                     colorsList: colorsArr,
@@ -1568,6 +1571,8 @@ function checkCheckoutPincode(pin) {
 // --- QUICK VIEW / PRODUCT DETAILS MODAL ---
 let selectedModalSize = 'M';
 let selectedModalColor = 'Black';
+let modalGallerySlides = [];
+let modalGalleryIndex = 0;
 
 function selectColor(el, color) {
     document.querySelectorAll('.color-variant-btn').forEach(b => b.classList.remove('active'));
@@ -1575,6 +1580,55 @@ function selectColor(el, color) {
     selectedModalColor = color;
     const lbl = document.getElementById('modalSelectedColorLabel');
     if (lbl) lbl.textContent = color;
+}
+
+function buildProductGallerySlides(product) {
+    const slides = [];
+    const seen = new Set();
+    const pushSlide = (url, label) => {
+        const clean = (url || '').trim();
+        if (!clean || seen.has(clean)) return;
+        seen.add(clean);
+        slides.push({ url: clean, label: label });
+    };
+
+    pushSlide(product.primaryImage, 'Front View');
+    pushSlide(product.secondaryImage, 'Side View');
+    pushSlide(product.backImage, 'Back View');
+    pushSlide(product.catalogImage, 'Catalog View');
+
+    if (Array.isArray(product.galleryImages)) {
+        product.galleryImages.forEach((u, i) => {
+            pushSlide(u, `Catalog ${i + 1}`);
+        });
+    }
+    return slides;
+}
+
+function setModalGalleryIndex(idx) {
+    if (!modalGallerySlides || modalGallerySlides.length === 0) return;
+    modalGalleryIndex = ((idx % modalGallerySlides.length) + modalGallerySlides.length) % modalGallerySlides.length;
+    const slide = modalGallerySlides[modalGalleryIndex];
+
+    const mainImg = document.getElementById('modalMainImg');
+    if (mainImg) mainImg.src = slide.url;
+
+    const badgeEl = document.getElementById('modalGalleryAngleBadge');
+    if (badgeEl) badgeEl.textContent = slide.label;
+
+    const countEl = document.getElementById('modalGalleryCounter');
+    if (countEl) countEl.textContent = `${modalGalleryIndex + 1} / ${modalGallerySlides.length}`;
+
+    document.querySelectorAll('.modal-thumb-card').forEach((card, i) => {
+        card.classList.toggle('active', i === modalGalleryIndex);
+        if (i === modalGalleryIndex && card.scrollIntoView) {
+            card.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+    });
+}
+
+function stepModalGallery(delta) {
+    setModalGalleryIndex(modalGalleryIndex + delta);
 }
 
 function openProductModal(productId) {
@@ -1587,6 +1641,8 @@ function openProductModal(productId) {
 
     selectedModalSize = product.sizes[0] || 'M';
     selectedModalColor = colorsArr[0] || 'Black';
+    modalGallerySlides = buildProductGallerySlides(product);
+    modalGalleryIndex = 0;
 
     const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
     const savedPincode = localStorage.getItem('rv_user_pincode') || '';
@@ -1594,14 +1650,31 @@ function openProductModal(productId) {
     const viewersCount = 14 + (product.id * 3) % 19;
     const stockLeft = (product.id % 3) + 2;
     const directOfferPrice = Math.round(product.price * 0.8); // with REDVALLEY20
+    const firstSlide = modalGallerySlides[0] || { url: product.primaryImage, label: 'Front View' };
 
     modalProductContent.innerHTML = `
         <!-- Image Gallery Column -->
         <div class="modal-gallery-wrap">
-            <img src="${product.primaryImage}" id="modalMainImg" alt="${product.title}" class="modal-main-img">
+            <div class="modal-main-stage">
+                <img src="${firstSlide.url}" id="modalMainImg" alt="${product.title}" class="modal-main-img">
+                <span class="modal-angle-pill" id="modalGalleryAngleBadge">${firstSlide.label}</span>
+                ${modalGallerySlides.length > 1 ? `
+                    <span class="modal-photo-counter" id="modalGalleryCounter">1 / ${modalGallerySlides.length}</span>
+                    <button type="button" class="modal-nav-arrow prev" onclick="stepModalGallery(-1)" aria-label="Previous photo">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="modal-nav-arrow next" onclick="stepModalGallery(1)" aria-label="Next photo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                ` : ''}
+            </div>
             <div class="modal-thumbs-row">
-                <img src="${product.primaryImage}" class="modal-thumb active" onclick="switchModalThumb(this, '${product.primaryImage}')">
-                <img src="${product.secondaryImage}" class="modal-thumb" onclick="switchModalThumb(this, '${product.secondaryImage}')">
+                ${modalGallerySlides.map((s, idx) => `
+                    <button type="button" class="modal-thumb-card ${idx === 0 ? 'active' : ''}" onclick="setModalGalleryIndex(${idx})">
+                        <img src="${s.url}" alt="${s.label}" class="modal-thumb-img">
+                        <span class="modal-thumb-label">${s.label}</span>
+                    </button>
+                `).join('')}
             </div>
         </div>
 
@@ -2062,6 +2135,14 @@ if (productModal) {
         if (e.target === productModal) closeProductModal();
     });
 }
+
+document.addEventListener('keydown', (e) => {
+    if (productModal && productModal.classList.contains('active')) {
+        if (e.key === 'ArrowRight') stepModalGallery(1);
+        if (e.key === 'ArrowLeft') stepModalGallery(-1);
+        if (e.key === 'Escape') closeProductModal();
+    }
+});
 
 // --- CHECKOUT MODAL & ORDER PLACEMENT ---
 function openCheckoutModal() {
